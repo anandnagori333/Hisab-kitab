@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#9A4506">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hisab Kitab">
+<meta name="application-name" content="Hisab Kitab">
+<title>Hisab Kitab — Rokad Bahi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EE;--paper2:#F1EADC;--card:#FFFFFF;--ink:#211D17;--muted:#8C8270;--line:#E8DFCD;
+    --brand:#A6500A;--brand2:#C2620C;--brand-soft:#FBEAD3;--gold:#D9A441;
+    --in:#15803D;--in-soft:#E5F4EA;--out:#D62525;--out-soft:#FCE7E7;
+    --shadow:0 1px 2px rgba(33,29,23,.05),0 6px 18px rgba(33,29,23,.06);
+    --shadow-lg:0 12px 34px rgba(33,29,23,.16);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:'Hind',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.45;padding-bottom:100px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Mukta',sans-serif;margin:0;line-height:1.15}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:16px}
+
+  header{position:sticky;top:0;z-index:30;background:linear-gradient(140deg,#A6500A 0%,#B85A0B 55%,#C2620C 100%);color:#fff;padding:calc(13px + env(safe-area-inset-top)) 16px 16px;border-radius:0 0 22px 22px;box-shadow:0 6px 22px rgba(166,80,10,.32)}
+  .htop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brandname{font-family:'Mukta';font-weight:800;font-size:19px;letter-spacing:.2px;display:flex;align-items:center;gap:9px}
+  .brandname .bk{background:linear-gradient(150deg,#F6C667,#D9A441);color:#5a2c04;border-radius:9px;width:32px;height:32px;display:grid;place-items:center;font-size:17px;box-shadow:inset 0 1px 2px rgba(255,255,255,.6)}
+  .brandname small{display:block;font-family:'Hind';font-weight:500;font-size:11px;opacity:.85;letter-spacing:.3px;margin-top:-2px}
+  .menubtn{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.16)}
+  .menubtn:active{background:rgba(255,255,255,.3)}
+  .cash{margin-top:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 17px;position:relative;overflow:hidden}
+  .cash::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+  .cash .lbl{font-size:12.5px;opacity:.92;font-weight:500;display:flex;align-items:center;gap:6px}
+  .cash .val{font-family:'Mukta';font-weight:800;font-size:32px;margin-top:2px;letter-spacing:.3px}
+  .cash .words{font-size:12px;opacity:.8;margin-top:1px;font-weight:500}
+  .accstrip{display:flex;gap:7px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+  .accstrip::-webkit-scrollbar{display:none}
+  .accchip{flex:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:7px 12px;display:flex;flex-direction:column;min-width:86px}
+  .accchip .an{font-size:10.5px;opacity:.85;font-weight:600}
+  .accchip .av{font-family:'Mukta';font-weight:800;font-size:15px;margin-top:1px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .mini{background:#fff;border-radius:15px;padding:11px 13px;color:var(--ink);box-shadow:var(--shadow)}
+  .mini .lbl{font-size:11.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:5px}
+  .mini .val{font-family:'Mukta';font-weight:800;font-size:20px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini.me .val{color:var(--in)} .mini.owe .val{color:var(--out)}
+
+  main{padding:14px 14px 0;max-width:560px;margin:0 auto}
+  .seg{display:flex;background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:13px}
+  .seg button{flex:1;padding:10px 4px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);transition:.15s}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .search input{border:none;outline:none;width:100%;background:none}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;margin-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted);transition:.15s}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(166,80,10,.28)}
+  .msum{display:flex;gap:8px;margin:4px 0 12px}
+  .msum .box{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;box-shadow:var(--shadow);min-width:0}
+  .msum .k{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msum .v{font-family:'Mukta';font-weight:800;font-size:17px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msum .v.in{color:var(--in)} .msum .v.out{color:var(--out)}
+
+  .group-date{font-size:12.5px;font-weight:700;color:var(--muted);margin:15px 3px 8px;letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+  .group-date::after{content:"";flex:1;height:1px;background:var(--line)}
+  .row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow);transition:transform .1s}
+  .row:active{transform:scale(.99)}
+  .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px}
+  .ic.in{background:var(--in-soft)} .ic.out{background:var(--out-soft)} .ic.tr{background:var(--brand-soft)}
+  .rinfo{flex:1;min-width:0}
+  .rparty{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}
+  .rsub{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px;line-height:1.4}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--brand-soft);color:#9a5410;margin-right:5px;vertical-align:middle}
+  .ramt{flex:none;text-align:right}
+  .ramt .a{font-family:'Mukta';font-weight:800;font-size:16.5px}
+  .ramt .a.in{color:var(--in)} .ramt .a.out{color:var(--out)} .ramt .a.tr{color:var(--brand)}
+  .ramt .typ{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+
+  .prow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .pav{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'Mukta';font-weight:800;color:#fff;font-size:18px;box-shadow:inset 0 -2px 4px rgba(0,0,0,.12)}
+  .pinfo{flex:1;min-width:0}
+  .pname{font-weight:600;font-size:16px}
+  .pstat{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .pamt{font-family:'Mukta';font-weight:800;font-size:17px;text-align:right}
+  .pamt.me{color:var(--in)} .pamt.owe{color:var(--out)}
+  .pamt small{display:block;font-family:'Hind';font-weight:600;font-size:10.5px;color:var(--muted)}
+
+  .ans{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);margin-bottom:11px}
+  .ans.in{border-left-color:var(--in)} .ans.out{border-left-color:var(--out)}
+  .ans .head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .ans .pav{width:38px;height:38px;font-size:15px}
+  .ans h3{font-size:17px}
+  .ans .big{font-family:'Mukta';font-weight:800;font-size:23px;margin:3px 0;letter-spacing:.3px}
+  .ans .big.in{color:var(--in)} .ans .big.out{color:var(--out)}
+  .ans .sub{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .ans .line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px}
+  .ans .line:first-of-type{border-top:none}
+  .ans .line b{font-family:'Mukta'}
+  .ans .line .g{color:var(--in)} .ans .line .r{color:var(--out)}
+  .puchohint{text-align:center;color:var(--muted);font-size:14px;padding:8px 10px 0}
+
+  .empty{text-align:center;color:var(--muted);padding:46px 20px}
+  .empty .big{font-size:42px;margin-bottom:8px}
+  .empty h3{color:var(--ink);font-size:18px;margin-bottom:5px}
+  .empty p{font-size:14px;margin:0 auto;max-width:290px}
+
+  .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:40;background:linear-gradient(140deg,#A6500A,#C2620C);color:#fff;border-radius:18px;height:58px;padding:0 26px;display:flex;align-items:center;gap:9px;font-family:'Mukta';font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(166,80,10,.5)}
+  .fab:active{transform:translateX(-50%) scale(.96)}
+  .fab .plus{font-size:25px;line-height:1;margin-top:-2px}
+
+  .scrim{position:fixed;inset:0;background:rgba(33,29,23,.5);z-index:50;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+  .scrim.show{display:flex}
+  .sheet{background:var(--paper);width:100%;max-width:540px;max-height:95vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));animation:up .24s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
+  @keyframes up{from{transform:translateY(50px);opacity:.3}to{transform:translateY(0);opacity:1}}
+  .grip{width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 12px}
+  .dirtog{display:flex;gap:8px;margin-bottom:12px}
+  .dirtog button{flex:1;padding:12px 4px;border-radius:14px;border:2px solid var(--line);background:#fff;font-family:'Mukta';font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:5px;transition:.12s}
+  .dirtog button.on.in{border-color:var(--in);background:var(--in-soft);color:var(--in)}
+  .dirtog button.on.out{border-color:var(--out);background:var(--out-soft);color:var(--out)}
+  .dirtog button.on.tr{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+  .amtbig{text-align:center;font-family:'Mukta';font-weight:800;font-size:30px;letter-spacing:.5px}
+  .amtw{font-size:13px;color:var(--brand);font-weight:600;text-align:center;margin-top:7px;min-height:18px}
+  .echips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:12px}
+  .echips .ec{padding:8px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted)}
+  .echips .ec.on{background:var(--brand-soft);border-color:var(--brand);color:#9a5410}
+  .field{margin-bottom:12px;position:relative}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;outline:none;color:var(--ink);transition:.15s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .moretog{width:100%;text-align:center;color:var(--brand);font-weight:600;font-size:14px;padding:8px;border:1px dashed var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+  .more{display:none}
+  .more.show{display:block}
+  .suggest{position:absolute;left:0;right:0;top:100%;margin-top:5px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow-lg);z-index:20;max-height:232px;overflow-y:auto;display:none}
+  .suggest.show{display:block}
+  .suggest button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;font-size:15px;font-weight:500}
+  .suggest button+button{border-top:1px solid var(--line)}
+  .suggest button:active{background:var(--brand-soft)}
+  .suggest .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:'Mukta';font-weight:700;font-size:13px;flex:none}
+  .tagchips{display:flex;flex-wrap:wrap;gap:7px}
+  .tagchips .tc{padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+  .tagchips .tc.on{background:var(--brand-soft);border-color:var(--brand);color:#9a5410}
+  .tagchips .tc.add{color:var(--brand);border-style:dashed}
+
+  .btnrow{display:flex;gap:10px;margin-top:4px}
+  .btn{flex:1;padding:16px;border-radius:14px;font-family:'Mukta';font-weight:800;font-size:16px;text-align:center;transition:.12s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:linear-gradient(140deg,#A6500A,#C2620C);color:#fff}
+  .btn.save-in{background:linear-gradient(140deg,#15803D,#1c9e4d);color:#fff}
+  .btn.save-out{background:linear-gradient(140deg,#D62525,#e23b3b);color:#fff}
+  .btn.save-tr{background:linear-gradient(140deg,#A6500A,#C2620C);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn.danger{background:var(--out-soft);color:var(--out)}
+
+  .menu{position:fixed;top:66px;right:14px;z-index:60;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;min-width:230px}
+  .menu.show{display:block}
+  .menu button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:14px 16px;font-size:15px;font-weight:500}
+  .menu button:active{background:var(--paper2)}
+  .menu button+button{border-top:1px solid var(--line)}
+
+  .detail-line{background:var(--brand-soft);border-radius:14px;padding:14px 16px;font-weight:600;margin:4px 0 12px;font-size:15px;color:#824409}
+  .dialog{background:var(--paper);width:100%;max-width:380px;margin:0 18px;border-radius:20px;padding:22px 20px;box-shadow:var(--shadow-lg);animation:up .2s ease}
+  .dlgmsg{font-size:16px;font-weight:600;margin-bottom:16px;line-height:1.42}
+  #dlgInput{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;outline:none;font-size:16px}
+  #dlgInput:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;z-index:110;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow-lg)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media print{header,.fab,.seg,.search,.chips,.menu,.menubtn,.msum,#viewToggle{display:none!important}body{background:#fff;padding:0}main{padding:0;max-width:none}.row,.prow{box-shadow:none;break-inside:avoid;border-color:#ccc}.printhead{display:block!important}}
+  .printhead{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htop">
+    <div class="brandname"><span class="bk">₹</span><div>Hisab Kitab<small>Rokad Bahi — har rupee ka hisab</small></div></div>
+    <button class="menubtn" id="menuBtn" aria-label="Menu">⋮</button>
+  </div>
+  <div class="cash">
+    <div class="lbl">💼 Kul paisa (sab account milake)</div>
+    <div class="val num" id="cashVal">₹0</div>
+    <div class="words" id="cashWords"></div>
+  </div>
+  <div class="accstrip" id="accStrip"></div>
+  <div class="duo">
+    <div class="mini me"><div class="lbl">📥 Mujhe milne hai</div><div class="val num" id="oweMe">₹0</div></div>
+    <div class="mini owe"><div class="lbl">📤 Mujhe dena hai</div><div class="val num" id="iOwe">₹0</div></div>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <button onclick="exportData()">💾 Backup save karo (file)</button>
+  <button onclick="document.getElementById('importer').click()">📂 Backup wapas laao</button>
+  <button onclick="exportCSV()">📊 Excel / CSV nikaalo</button>
+  <button onclick="window.print()">🖨️ Statement print / PDF</button>
+  <button onclick="wipeAll()">🗑️ Sab data mitao</button>
+</div>
+<input type="file" id="importer" accept="application/json" style="display:none" onchange="importData(event)">
+
+<main>
+  <div class="printhead"><h1 style="font-size:24px">Hisab Kitab — Statement</h1><p id="printDate" style="color:#666"></p><hr></div>
+  <div class="seg" id="viewToggle">
+    <button class="on" data-view="rokad" onclick="setView('rokad')">📒 Rokad</button>
+    <button data-view="udhaar" onclick="setView('udhaar')">🤝 Udhaar</button>
+    <button data-view="pucho" onclick="setView('pucho')">🧮 Pucho</button>
+  </div>
+
+  <div id="rokadView">
+    <div class="search"><span>🔍</span><input id="searchBox" placeholder="Naam, kaam ya rupee dhoondo…" oninput="render()"></div>
+    <div class="chips" id="tagChips"></div>
+    <div class="msum" id="monthSum"></div>
+    <div id="entryList"></div>
+  </div>
+
+  <div id="udhaarView" style="display:none"><div id="partyList"></div></div>
+
+  <div id="puchoView" style="display:none">
+    <div class="search"><span>🧮</span><input id="puchoBox" autocomplete="off" placeholder="Naam likho — turant hisab (jaise: Ramesh)" oninput="puchoType()"></div>
+    <div class="chips" id="puchoChips">
+      <button class="chip" data-m="aaj" onclick="puchoSet('aaj')">Aaj</button>
+      <button class="chip" data-m="ism" onclick="puchoSet('ism')">Is mahina</button>
+      <button class="chip" data-m="pm" onclick="puchoSet('pm')">Pichla mahina</button>
+      <button class="chip" data-m="saal" onclick="puchoSet('saal')">Is saal</button>
+      <button class="chip" data-m="acc" onclick="puchoSet('acc')">Account balance</button>
+      <button class="chip" data-m="lena" onclick="puchoSet('lena')">Lena hai</button>
+      <button class="chip" data-m="dena" onclick="puchoSet('dena')">Dena hai</button>
+      <button class="chip" data-m="fund" onclick="puchoSet('fund')">Har khaata</button>
+      <button class="chip" data-m="big" onclick="puchoSet('big')">Sabse bada</button>
+    </div>
+    <div id="ansArea"></div>
+  </div>
+</main>
+
+<button class="fab" onclick="openAdd()"><span class="plus">+</span> Nayi Entry</button>
+
+<div class="scrim" id="sheetScrim">
+  <div class="sheet">
+    <div class="grip"></div>
+    <div class="dirtog" id="dirTog">
+      <button type="button" data-dir="in" onclick="setMode('in')">🟢 Aaya</button>
+      <button type="button" data-dir="out" onclick="setMode('out')">🔴 Gaya</button>
+      <button type="button" data-dir="tr" onclick="setMode('tr')">🔁 Transfer</button>
+    </div>
+    <div class="field"><label>Rupee (₹)</label><input class="amtbig num" id="fAmount" type="number" inputmode="numeric" placeholder="0" oninput="updateAmtDisplay()"><div class="amtw" id="amtWords"></div></div>
+
+    <div id="normalBlock">
+      <div class="echips" id="echips"></div>
+      <div class="field" id="partyField"><label id="partyLabel">Kiska naam?</label><input id="fParty" autocomplete="off" placeholder="Naam likho…"><div class="suggest" id="partySuggest"></div></div>
+      <div class="field"><label>Kis khaate / fund ka?</label><div class="tagchips" id="tagPicker"></div></div>
+      <div class="field"><label id="accLabel">Kis account me?</label><div class="tagchips" id="accPicker"></div></div>
+    </div>
+
+    <div id="transferBlock" style="display:none">
+      <div class="duo" style="gap:13px">
+        <div class="field"><label>Kis account se?</label><select id="fFrom"></select></div>
+        <div class="field"><label>Kis account me?</label><select id="fTo"></select></div>
+      </div>
+    </div>
+
+    <button class="moretog" id="moreTog" onclick="toggleMore()">＋ Tareekh, note jodo</button>
+    <div class="more" id="more">
+      <div class="field"><label>Tareekh</label><input id="fDate" type="date"></div>
+      <div class="field"><label>Note (optional)</label><textarea id="fNote" rows="2" placeholder="jaise: diesel, mazdoori, ghanfeet bikri, bill no…"></textarea></div>
+    </div>
+
+    <div class="btnrow"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn save-in" id="saveBtn" onclick="saveEntry()">Save</button></div>
+    <div class="btnrow" id="deleteRow" style="display:none;margin-top:10px"><button class="btn danger" onclick="deleteEntry()">🗑️ Ye entry mitao</button></div>
+  </div>
+</div>
+
+<div class="scrim" id="partyScrim">
+  <div class="sheet">
+    <div class="grip"></div>
+    <h2 id="pdName" style="font-size:21px;margin-bottom:10px">Naam</h2>
+    <div class="detail-line" id="pdLine"></div>
+    <div class="btnrow" style="margin-bottom:12px"><button class="btn ghost" id="pdShare" onclick="sharePartyBtn()">📲 Hisab / yaad-dilao bhejo</button></div>
+    <div id="pdEntries"></div>
+    <div class="btnrow" style="margin-top:10px"><button class="btn ghost" onclick="closeParty()">Band karo</button></div>
+  </div>
+</div>
+
+<div class="scrim" id="confirmScrim" style="align-items:center;z-index:90">
+  <div class="dialog">
+    <div class="dlgmsg" id="dlgMsg"></div>
+    <div id="dlgInputWrap" style="display:none;margin-bottom:16px"><input id="dlgInput" autocomplete="off" onkeydown="if(event.key==='Enter')dlgConfirm()"></div>
+    <div class="btnrow"><button class="btn ghost" onclick="closeDlg()">Cancel</button><button class="btn danger" id="dlgYes" onclick="dlgConfirm()">Haan</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TYPES={
+  aamdani:{label:'Income',emoji:'💰',dir:'in',party:0},
+  liya:   {label:'Liya / wapas mila',emoji:'📥',dir:'in',party:-1},
+  kharch: {label:'Kharch',emoji:'🧾',dir:'out',party:0},
+  diya:   {label:'Diya / wapas diya',emoji:'📤',dir:'out',party:1},
+  transfer:{label:'Transfer',emoji:'🔁',dir:'tr',party:0},
+};
+const IN_TYPES=['aamdani','liya'], OUT_TYPES=['kharch','diya'];
+const KEY='hisabKitab_v3';
+const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+let data=load(),view='rokad',tagFilter='Sab',editingId=null,selType='aamdani',formTag='Business',formAcc='Cash';
+let mode='in',puchoMode='ism',pdCurrent='';
+
+function load(){
+  let d=null;
+  try{d=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(!(d&&d.entries)){try{const o2=JSON.parse(localStorage.getItem('hisabKitab_v2'));if(o2&&o2.entries)d=o2;}catch(e){}}
+  if(!(d&&d.entries)){try{const o=JSON.parse(localStorage.getItem('hisabKitab_v1'));if(o&&o.entries)d={entries:o.entries};}catch(e){}}
+  if(!(d&&d.entries))d={entries:[]};
+  if(!d.tags)d.tags=['Business','Personal','Papa'];
+  if(!d.accounts)d.accounts=['Cash','Bank','UPI'];
+  d.entries.forEach(e=>{
+    if(e.type==='wapsi')e.type='liya';else if(e.type==='chukaya')e.type='diya';
+    if(e.type!=='transfer'&&!e.acc)e.acc=e.medium||'Cash';
+    if(e.acc&&!d.accounts.includes(e.acc))d.accounts.push(e.acc);
+  });
+  return d;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+
+function fmt(n){return '₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');}
+function fmtCash(n){return (n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function prevYM(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function niceDate(iso){return new Date(iso+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function sq(s){return esc(s).replace(/'/g,"\\'");}
+function avatarColor(name){const c=['#A6500A','#15803D','#1D4ED8','#9333EA','#DB2777','#0891B2','#B7791F'];let h=0;for(let i=0;i<name.length;i++)h=name.charCodeAt(i)+((h<<5)-h);return c[Math.abs(h)%c.length];}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900);}
+
+function inWords(num){
+  num=Math.round(num);if(num===0)return 'Zero';
+  const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const two=n=>n<20?a[n]:b[Math.floor(n/10)]+(n%10?' '+a[n%10]:'');
+  const three=n=>{let s='';if(n>99){s+=a[Math.floor(n/100)]+' Hundred';n%=100;if(n)s+=' ';}if(n)s+=two(n);return s;};
+  let r='';const cr=Math.floor(num/1e7);num%=1e7;const la=Math.floor(num/1e5);num%=1e5;const th=Math.floor(num/1e3);num%=1e3;
+  if(cr)r+=two(cr)+' Crore ';if(la)r+=two(la)+' Lakh ';if(th)r+=two(th)+' Thousand ';if(num)r+=three(num);
+  return r.trim();
+}
+
+/* ---------- calculations ---------- */
+function cashTotal(){let b=0;data.entries.forEach(e=>{if(e.type==='transfer')return;b+=(TYPES[e.type].dir==='in'?e.amount:-e.amount);});return b;}
+function accBal(acc){let b=0;data.entries.forEach(e=>{if(e.type==='transfer'){if(e.from===acc)b-=e.amount;if(e.to===acc)b+=e.amount;}else if(e.acc===acc){b+=(TYPES[e.type].dir==='in'?e.amount:-e.amount);}});return b;}
+function partyBalances(){const m={};data.entries.forEach(e=>{const sg=TYPES[e.type].party;if(!sg)return;const n=(e.party||'').trim();if(!n)return;m[n]=(m[n]||0)+sg*e.amount;});return m;}
+function totals(){let me=0,owe=0;Object.values(partyBalances()).forEach(v=>{if(v>0.5)me+=v;else if(v<-0.5)owe-=v;});return{cash:cashTotal(),me,owe};}
+
+/* ---------- render ---------- */
+let lastCash=null;
+function showCash(t){
+  const el=document.getElementById('cashVal');el.style.color=t<0?'#FFD9D9':'#fff';
+  document.getElementById('cashWords').textContent=t?inWords(t)+' Rupees':'';
+  if(reduced||lastCash===null){el.textContent=fmtCash(t);lastCash=t;return;}
+  const start=lastCash,t0=performance.now();
+  (function step(now){const p=Math.min(1,(now-t0)/450);const e=1-Math.pow(1-p,3);el.textContent=fmtCash(start+(t-start)*e);if(p<1)requestAnimationFrame(step);else lastCash=t;})(t0);
+}
+function renderAccStrip(){
+  document.getElementById('accStrip').innerHTML=data.accounts.map(a=>`<div class="accchip"><span class="an">${esc(a)}</span><span class="av num">${fmtCash(accBal(a))}</span></div>`).join('');
+}
+function render(){
+  const t=totals();showCash(t.cash);renderAccStrip();
+  document.getElementById('oweMe').textContent=fmt(t.me);
+  document.getElementById('iOwe').textContent=fmt(t.owe);
+  renderChips();
+  if(view==='rokad'){renderMonth();renderEntries();}
+  else if(view==='udhaar')renderParties();
+  else updatePucho();
+}
+function allTags(){const s=new Set(data.tags);data.entries.forEach(e=>{if(e.tag)s.add(e.tag);});return[...s];}
+function renderChips(){document.getElementById('tagChips').innerHTML=['Sab',...allTags()].map(t=>`<button class="chip ${t===tagFilter?'on':''}" onclick="setTag('${sq(t)}')">${esc(t)}</button>`).join('')+`<button class="chip" style="color:var(--brand);border-style:dashed" onclick="newKhaata()">＋ Naya Khaata</button>`;}
+function newKhaata(){askPrompt('Naya khaata / account ka naam','jaise: Mela Account, 50k Kaam, Papa',function(t){if(!data.tags.includes(t))data.tags.push(t);save();tagFilter=t;render();toast('Khaata khul gaya ✅');});}
+function setTag(t){tagFilter=t;render();}
+function filtered(){let l=data.entries.slice();if(tagFilter!=='Sab')l=l.filter(e=>e.tag===tagFilter);return l;}
+function renderMonth(){
+  const el=document.getElementById('monthSum');
+  if(tagFilter==='Sab'){
+    const ym=todayISO().slice(0,7);let inn=0,out=0;
+    data.entries.forEach(e=>{if(e.type==='transfer')return;if((e.date||'').startsWith(ym)){if(TYPES[e.type].dir==='in')inn+=e.amount;else out+=e.amount;}});
+    el.innerHTML=`<div class="box"><div class="k">Is mahine aaya</div><div class="v in num">+${fmt(inn)}</div></div><div class="box"><div class="k">Is mahine gaya</div><div class="v out num">−${fmt(out)}</div></div>`;
+  }else{
+    let inn=0,out=0;data.entries.forEach(e=>{if(e.type==='transfer')return;if(e.tag===tagFilter){if(TYPES[e.type].dir==='in')inn+=e.amount;else out+=e.amount;}});
+    const bacha=inn-out;
+    el.innerHTML=`<div class="box"><div class="k">Aaya</div><div class="v in num">+${fmt(inn)}</div></div><div class="box"><div class="k">Gaya</div><div class="v out num">−${fmt(out)}</div></div><div class="box"><div class="k">Bacha</div><div class="v num" style="color:${bacha<0?'var(--out)':'var(--brand)'}">${fmtCash(bacha)}</div></div>`;
+  }
+}
+function rowHTML(e){
+  if(e.type==='transfer'){
+    const sub=[e.note].filter(Boolean).join(' • ');
+    return `<div class="row" onclick="openEdit('${e.id}')"><div class="ic tr">🔁</div><div class="rinfo"><div class="rparty">${esc(e.from)} → ${esc(e.to)}</div><div class="rsub">Transfer${sub?' • '+esc(sub):''}</div></div><div class="ramt"><div class="a tr num">${fmt(e.amount)}</div><div class="typ">Transfer</div></div></div>`;
+  }
+  const T=TYPES[e.type],sub=[e.acc,e.note].filter(Boolean).join(' • ');
+  return `<div class="row" onclick="openEdit('${e.id}')"><div class="ic ${T.dir}">${T.emoji}</div><div class="rinfo"><div class="rparty">${e.party?esc(e.party):T.label}</div><div class="rsub"><span class="tag">${esc(e.tag||'—')}</span>${esc(sub)||'&nbsp;'}</div></div><div class="ramt"><div class="a ${T.dir} num">${T.dir==='in'?'+':'−'}${fmt(e.amount)}</div><div class="typ">${T.label}</div></div></div>`;
+}
+function renderEntries(){
+  const q=document.getElementById('searchBox').value.trim().toLowerCase();
+  let list=filtered();
+  if(q)list=list.filter(e=>(e.party||'').toLowerCase().includes(q)||(e.note||'').toLowerCase().includes(q)||String(e.amount).includes(q)||(e.acc||'').toLowerCase().includes(q)||(TYPES[e.type]?TYPES[e.type].label.toLowerCase().includes(q):false));
+  list.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  const wrap=document.getElementById('entryList');
+  if(!list.length){wrap.innerHTML=`<div class="empty"><div class="big">📒</div><h3>Abhi koi entry nahi</h3><p>Niche <b>+ Nayi Entry</b> dabao aur pehla hisab likho.</p></div>`;return;}
+  let html='',last='';
+  list.forEach(e=>{if(e.date!==last){html+=`<div class="group-date">${niceDate(e.date)}</div>`;last=e.date;}html+=rowHTML(e);});
+  wrap.innerHTML=html;
+}
+function renderParties(){
+  const bal=partyBalances();
+  const names=Object.keys(bal).filter(n=>Math.abs(bal[n])>0.5).sort((a,b)=>Math.abs(bal[b])-Math.abs(bal[a]));
+  const wrap=document.getElementById('partyList');
+  if(!names.length){wrap.innerHTML=`<div class="empty"><div class="big">🤝</div><h3>Koi udhaar baaki nahi</h3><p>Jab kisi ko <b>diya</b> ya <b>kisi se liya</b>, har banda yaha dikhega.</p></div>`;return;}
+  wrap.innerHTML=names.map(n=>{const v=bal[n],me=v>0;return `<div class="prow" onclick="openParty('${sq(n)}')"><div class="pav" style="background:${avatarColor(n)}">${esc((n[0]||'?').toUpperCase())}</div><div class="pinfo"><div class="pname">${esc(n)}</div><div class="pstat">${me?'Aapko dega':'Aapko dena hai'}</div></div><div class="pamt ${me?'me':'owe'}">${fmt(v)}<small>${me?'milne hai':'dena hai'}</small></div></div>`;}).join('');
+}
+
+/* ---------- Pucho ---------- */
+function puchoType(){puchoMode='name';document.querySelectorAll('#puchoChips .chip').forEach(c=>c.classList.remove('on'));updatePucho();}
+function puchoSet(m){puchoMode=m;document.getElementById('puchoBox').value='';document.querySelectorAll('#puchoChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));updatePucho();}
+function lastTxn(name){const e=data.entries.filter(x=>(x.party||'').trim()===name).sort((a,b)=>b.date.localeCompare(a.date));return e[0];}
+function partyCard(name){
+  const v=partyBalances()[name]||0,me=v>0;
+  const ent=data.entries.filter(e=>(e.party||'').trim()===name);const lt=lastTxn(name);
+  let diya=0,liya=0;ent.forEach(e=>{if(TYPES[e.type].dir==='out')diya+=e.amount;else if(TYPES[e.type].dir==='in')liya+=e.amount;});
+  const cls=Math.abs(v)<0.5?'':me?'in':'out';
+  const status=Math.abs(v)<0.5?'Hisab barabar hai ✓':me?'Aapko milne hai':'Aapko dena hai';
+  return `<div class="ans ${cls}"><div class="head"><div class="pav" style="background:${avatarColor(name)}">${esc((name[0]||'?').toUpperCase())}</div><h3>${esc(name)}</h3></div>
+    <div class="sub">${status}</div><div class="big ${cls} num">${fmt(v)}</div>
+    <div class="line"><span>Inko diya (total)</span><b class="r num">${fmt(diya)}</b></div>
+    <div class="line"><span>Inse aaya (total)</span><b class="g num">${fmt(liya)}</b></div>
+    <div class="line"><span>Kul entry</span><b>${ent.length}</b></div>
+    ${lt?`<div class="line"><span>Aakhri lenden</span><b>${niceDate(lt.date)} • ${TYPES[lt.type].label} ${fmt(lt.amount)}</b></div>`:''}
+    <div style="margin-top:10px"><button class="btn ghost" onclick="openParty('${sq(name)}')">Poori detail dekho</button></div></div>`;
+}
+function periodMatch(e,m){const d=e.date||'';if(m==='aaj')return d===todayISO();if(m==='ism')return d.startsWith(todayISO().slice(0,7));if(m==='pm')return d.startsWith(prevYM());if(m==='saal')return d.startsWith(todayISO().slice(0,4)+'-');return true;}
+function periodTitle(m){return m==='aaj'?'Aaj ka hisab':m==='ism'?'Is mahine ka hisab':m==='pm'?'Pichle mahine ka hisab':'Is saal ka hisab';}
+function reportCard(m){
+  let inc=0,kh=0,diya=0,liya=0,n=0;
+  data.entries.forEach(e=>{if(!periodMatch(e,m))return;n++;if(e.type==='aamdani')inc+=e.amount;else if(e.type==='kharch')kh+=e.amount;else if(e.type==='diya')diya+=e.amount;else if(e.type==='liya')liya+=e.amount;});
+  const net=inc-kh;
+  return `<div class="ans ${net>=0?'in':'out'}"><h3>${periodTitle(m)}</h3>
+    <div class="line"><span>Income (aaya)</span><b class="g num">+${fmt(inc)}</b></div>
+    <div class="line"><span>Kharch (gaya)</span><b class="r num">−${fmt(kh)}</b></div>
+    <div class="line"><span><b>${net>=0?'Nafa (bacha)':'Nuksan (ghata)'}</b></span><b class="${net>=0?'g':'r'} num">${net>=0?'+':'−'}${fmt(net)}</b></div>
+    <div class="line"><span>Udhaar diya</span><b class="num">${fmt(diya)}</b></div>
+    <div class="line"><span>Udhaar liya</span><b class="num">${fmt(liya)}</b></div>
+    <div class="line"><span>Kul entry</span><b>${n}</b></div></div>`;
+}
+function listCard(title,arr,me){
+  if(!arr.length)return `<div class="ans"><h3>${title}</h3><div class="sub">Koi nahi — sab barabar ✓</div></div>`;
+  let tot=0;const rows=arr.map(([n,v])=>{tot+=Math.abs(v);return `<div class="line"><span>${esc(n)}</span><b class="${me?'g':'r'} num">${fmt(v)}</b></div>`;}).join('');
+  return `<div class="ans ${me?'in':'out'}"><h3>${title}</h3>${rows}<div class="line"><span><b>Kul</b></span><b class="${me?'g':'r'} num">${fmt(tot)}</b></div></div>`;
+}
+function updatePucho(){
+  const area=document.getElementById('ansArea'),bal=partyBalances();
+  if(['aaj','ism','pm','saal'].includes(puchoMode)){area.innerHTML=reportCard(puchoMode);return;}
+  if(puchoMode==='acc'){
+    let tot=0;const rows=data.accounts.map(a=>{const b=accBal(a);tot+=b;return `<div class="line"><span>${esc(a)}</span><b class="num">${fmtCash(b)}</b></div>`;}).join('');
+    area.innerHTML=`<div class="ans in"><h3>Account balance</h3>${rows}<div class="line"><span><b>Kul paisa</b></span><b class="num">${fmtCash(tot)}</b></div></div>`;return;
+  }
+  if(puchoMode==='lena'){const arr=Object.entries(bal).filter(([n,v])=>v>0.5).sort((a,b)=>b[1]-a[1]);area.innerHTML=listCard('Inse lena hai',arr,true);return;}
+  if(puchoMode==='dena'){const arr=Object.entries(bal).filter(([n,v])=>v<-0.5).map(([n,v])=>[n,-v]).sort((a,b)=>b[1]-a[1]);area.innerHTML=listCard('Inko dena hai',arr,false);return;}
+  if(puchoMode==='fund'){
+    let html='';allTags().forEach(t=>{let inn=0,out=0;data.entries.forEach(e=>{if(e.type==='transfer')return;if(e.tag===t){if(TYPES[e.type].dir==='in')inn+=e.amount;else out+=e.amount;}});if(inn===0&&out===0)return;const bacha=inn-out;html+=`<div class="ans ${bacha>=0?'in':'out'}"><h3>${esc(t)}</h3><div class="line"><span>Aaya (total)</span><b class="g num">+${fmt(inn)}</b></div><div class="line"><span>Kharch hua</span><b class="r num">−${fmt(out)}</b></div><div class="line"><span><b>Bacha</b></span><b class="num">${fmtCash(bacha)}</b></div></div>`;});
+    area.innerHTML=html||`<div class="ans"><div class="sub">Abhi koi khaata/fund nahi.</div></div>`;return;
+  }
+  if(puchoMode==='big'){
+    const ent=Object.entries(bal).filter(([n,v])=>Math.abs(v)>0.5).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+    if(!ent.length){area.innerHTML=`<div class="ans"><div class="sub">Abhi koi udhaar nahi hai.</div></div>`;return;}
+    const [n,v]=ent[0];area.innerHTML=`<div class="ans ${v>0?'in':'out'}"><h3>Sabse bada udhaar</h3><div class="big ${v>0?'in':'out'} num">${fmt(v)}</div><div class="sub">${esc(n)} — ${v>0?'aapko dega':'aapko dena hai'}</div></div>`+partyCard(n);return;
+  }
+  const q=document.getElementById('puchoBox').value.trim().toLowerCase();
+  if(!q){const t=totals();area.innerHTML=`<div class="ans"><h3>Ek nazar me</h3><div class="line"><span>💼 Kul paisa</span><b class="num">${fmtCash(t.cash)}</b></div><div class="line"><span>📥 Milne hai (sab se)</span><b class="g num">${fmt(t.me)}</b></div><div class="line"><span>📤 Dena hai (sab ko)</span><b class="r num">${fmt(t.owe)}</b></div><div class="line"><span>Kul entry</span><b>${data.entries.length}</b></div></div><div class="puchohint">Naam likho ya upar koi sawaal dabao — turant jawab 🧮</div>`;return;}
+  const names=[...new Set(data.entries.map(e=>(e.party||'').trim()).filter(Boolean))].filter(n=>n.toLowerCase().includes(q));
+  if(!names.length){area.innerHTML=`<div class="ans"><div class="sub">"${esc(q)}" naam ka koi nahi mila.</div></div>`;return;}
+  area.innerHTML=names.slice(0,5).map(partyCard).join('');
+}
+
+function setView(v){view=v;document.querySelectorAll('#viewToggle button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));document.getElementById('rokadView').style.display=v==='rokad'?'block':'none';document.getElementById('udhaarView').style.display=v==='udhaar'?'block':'none';document.getElementById('puchoView').style.display=v==='pucho'?'block':'none';if(v==='pucho'){puchoMode='ism';document.querySelectorAll('#puchoChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m==='ism'));}render();}
+
+/* ---------- entry form ---------- */
+function setMode(m){mode=m;
+  document.querySelectorAll('#dirTog button').forEach(b=>{const on=b.dataset.dir===m;b.classList.toggle('on',on);b.classList.remove('in','out','tr');if(on)b.classList.add(m);});
+  const norm=document.getElementById('normalBlock'),tr=document.getElementById('transferBlock');
+  if(m==='tr'){norm.style.display='none';tr.style.display='block';buildTransfer();document.getElementById('saveBtn').className='btn save-tr';}
+  else{norm.style.display='block';tr.style.display='none';selType=(m==='in')?'aamdani':'kharch';buildEchips();buildAccPicker();document.getElementById('accLabel').textContent=(m==='in')?'Kis account me aaya?':'Kis account se gaya?';document.getElementById('saveBtn').className='btn '+(m==='in'?'save-in':'save-out');}
+  updateAmtDisplay();
+}
+function buildEchips(){document.getElementById('echips').innerHTML=(mode==='in'?IN_TYPES:OUT_TYPES).map(k=>`<button type="button" class="ec ${k===selType?'on':''}" onclick="pickEType('${k}')"><span>${TYPES[k].emoji}</span> ${TYPES[k].label}</button>`).join('');updatePartyLabel();}
+function pickEType(k){selType=k;buildEchips();}
+function updatePartyLabel(){
+  const lbl=document.getElementById('partyLabel'),inp=document.getElementById('fParty');let t,ph='Naam likho…';
+  if(selType==='aamdani'){t='Kisse / kahan se aaya?';ph='Naam ya jagah (jaise: Suresh, Bikri)';}
+  else if(selType==='liya')t='Kisse liya / kisne wapas diya?';
+  else if(selType==='kharch'){t='Kisko diya / kahan kharch hua?';ph='Naam ya jagah (jaise: Diesel Pump, Mazdoor)';}
+  else if(selType==='diya')t='Kisko diya / kisko wapas diya?';
+  lbl.textContent=t;inp.placeholder=ph;
+}
+function buildAccPicker(){document.getElementById('accPicker').innerHTML=data.accounts.map(a=>`<button type="button" class="tc ${a===formAcc?'on':''}" onclick="pickAcc('${sq(a)}')">${esc(a)}</button>`).join('')+`<button type="button" class="tc add" onclick="addAcc()">＋ Naya</button>`;}
+function pickAcc(a){formAcc=a;buildAccPicker();}
+function addAcc(){askPrompt('Naya account ka naam','jaise: SBI Bank, Petty Cash',function(a){if(!data.accounts.includes(a))data.accounts.push(a);formAcc=a;save();buildAccPicker();buildTransfer();renderAccStrip();toast('Account jud gaya ✅');});}
+function buildTransfer(){const opt=data.accounts.map(a=>`<option>${esc(a)}</option>`).join('');const f=document.getElementById('fFrom'),t=document.getElementById('fTo');const fv=f.value,tv=t.value;f.innerHTML=opt;t.innerHTML=opt;f.value=fv||data.accounts[0];t.value=tv||(data.accounts[1]||data.accounts[0]);}
+
+function buildTagPicker(){document.getElementById('tagPicker').innerHTML=allTags().map(t=>`<button type="button" class="tc ${t===formTag?'on':''}" onclick="pickTag('${sq(t)}')">${esc(t)}</button>`).join('')+`<button type="button" class="tc add" onclick="addTag()">＋ Naya Khaata</button>`;}
+function pickTag(t){formTag=t;buildTagPicker();}
+function addTag(){askPrompt('Naya khaata ka naam','jaise: Mela Account, 50k Kaam',function(t){if(!data.tags.includes(t))data.tags.push(t);formTag=t;save();buildTagPicker();toast('Khaata khul gaya ✅');});}
+
+function updateAmtDisplay(){const inp=document.getElementById('fAmount');const n=parseFloat(inp.value)||0;inp.style.color=n>0?(mode==='in'?'var(--in)':mode==='out'?'var(--out)':'var(--brand)'):'var(--ink)';document.getElementById('amtWords').textContent=n>0?inWords(n)+' Rupees only':'';}
+function toggleMore(){const m=document.getElementById('more');const on=m.classList.toggle('show');document.getElementById('moreTog').textContent=on?'− Chhupao':'＋ Tareekh, note jodo';}
+
+function allNames(){return [...new Set(data.entries.map(e=>(e.party||'').trim()).filter(Boolean))];}
+function showSuggest(){const inp=document.getElementById('fParty'),box=document.getElementById('partySuggest');const q=inp.value.trim().toLowerCase();let names=allNames();if(q)names=names.filter(n=>n.toLowerCase().includes(q));names=names.slice(0,6);if(!names.length){box.classList.remove('show');box.innerHTML='';return;}box.innerHTML=names.map(n=>`<button type="button" onmousedown="pickName(event,'${sq(n)}')"><span class="dot" style="background:${avatarColor(n)}">${esc((n[0]||'?').toUpperCase())}</span>${esc(n)}</button>`).join('');box.classList.add('show');}
+function pickName(ev,n){ev.preventDefault();document.getElementById('fParty').value=n;document.getElementById('partySuggest').classList.remove('show');}
+(function(){const inp=document.getElementById('fParty');inp.addEventListener('input',showSuggest);inp.addEventListener('focus',showSuggest);inp.addEventListener('blur',()=>setTimeout(()=>document.getElementById('partySuggest').classList.remove('show'),150));})();
+
+function openAdd(){editingId=null;
+  document.getElementById('deleteRow').style.display='none';
+  document.getElementById('fAmount').value='';document.getElementById('amtWords').textContent='';document.getElementById('fParty').value='';
+  document.getElementById('fDate').value=todayISO();document.getElementById('fNote').value='';
+  formTag=(tagFilter!=='Sab')?tagFilter:(allTags()[0]||'Business');buildTagPicker();
+  formAcc=data.accounts[0]||'Cash';
+  document.getElementById('more').classList.remove('show');document.getElementById('moreTog').textContent='＋ Tareekh, note jodo';
+  document.getElementById('saveBtn').textContent='Save';
+  setMode('in');openScrim('sheetScrim');
+}
+function openEdit(id){const e=data.entries.find(x=>x.id===id);if(!e)return;editingId=id;
+  document.getElementById('deleteRow').style.display='flex';
+  document.getElementById('fAmount').value=e.amount;document.getElementById('fParty').value=e.party||'';document.getElementById('fDate').value=e.date;document.getElementById('fNote').value=e.note||'';
+  formTag=e.tag||(allTags()[0]||'Business');buildTagPicker();
+  document.getElementById('more').classList.add('show');document.getElementById('moreTog').textContent='− Chhupao';
+  document.getElementById('saveBtn').textContent='Update';
+  if(e.type==='transfer'){setMode('tr');buildTransfer();document.getElementById('fFrom').value=e.from;document.getElementById('fTo').value=e.to;}
+  else{mode=TYPES[e.type].dir;selType=e.type;formAcc=e.acc||data.accounts[0];
+    document.querySelectorAll('#dirTog button').forEach(b=>{const on=b.dataset.dir===mode;b.classList.toggle('on',on);b.classList.remove('in','out','tr');if(on)b.classList.add(mode);});
+    document.getElementById('normalBlock').style.display='block';document.getElementById('transferBlock').style.display='none';
+    document.getElementById('accLabel').textContent=(mode==='in')?'Kis account me aaya?':'Kis account se gaya?';
+    document.getElementById('saveBtn').className='btn '+(mode==='in'?'save-in':'save-out');
+    buildEchips();buildAccPicker();}
+  updateAmtDisplay();openScrim('sheetScrim');
+}
+function saveEntry(){
+  const amt=parseFloat(document.getElementById('fAmount').value);
+  if(!amt||amt<=0){toast('Rupee daalo pehle 🙏');document.getElementById('fAmount').focus();return;}
+  let obj;
+  if(mode==='tr'){
+    const from=document.getElementById('fFrom').value,to=document.getElementById('fTo').value;
+    if(from===to){toast('Alag-alag account chuno 🙏');return;}
+    obj={id:editingId||uid(),type:'transfer',amount:amt,from,to,date:document.getElementById('fDate').value||todayISO(),note:document.getElementById('fNote').value.trim(),tag:''};
+  }else{
+    const T=TYPES[selType],party=document.getElementById('fParty').value.trim();
+    if(T.party!==0&&!party){toast('Naam likhna zaroori hai 🙏');document.getElementById('fParty').focus();return;}
+    obj={id:editingId||uid(),type:selType,amount:amt,party,date:document.getElementById('fDate').value||todayISO(),acc:formAcc,tag:formTag,note:document.getElementById('fNote').value.trim()};
+  }
+  if(editingId){data.entries[data.entries.findIndex(x=>x.id===editingId)]=obj;toast('Update ho gaya ✅');}else{data.entries.push(obj);toast('Entry save ho gayi ✅');}
+  save();closeSheet();render();
+}
+function deleteEntry(){if(!editingId)return;const id=editingId;askConfirm('Pakka ye entry mitani hai?',function(){data.entries=data.entries.filter(x=>x.id!==id);save();closeSheet();render();toast('Entry mit gayi 🗑️');},'Haan, mitao');}
+
+/* ---------- party detail ---------- */
+function openParty(name){
+  closeScrim('sheetScrim');pdCurrent=name;
+  const bal=partyBalances()[name]||0,me=bal>0;
+  document.getElementById('pdName').textContent=name;
+  document.getElementById('pdLine').innerHTML=Math.abs(bal)<0.5?'Iska hisab barabar hai — kuch lena dena nahi.':me?`<b>${esc(name)}</b> aapko <b>${fmt(bal)}</b> dega.`:`Aapko <b>${esc(name)}</b> ko <b>${fmt(bal)}</b> dena hai.`;
+  document.getElementById('pdShare').style.display=Math.abs(bal)<0.5?'none':'block';
+  const ent=data.entries.filter(e=>(e.party||'').trim()===name).sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('pdEntries').innerHTML=ent.map(e=>{const T=TYPES[e.type];const ps=[e.acc,e.note].filter(Boolean).join(' • ');return `<div class="row" onclick="closeParty();openEdit('${e.id}')"><div class="ic ${T.dir}">${T.emoji}</div><div class="rinfo"><div class="rparty">${T.label}</div><div class="rsub">${niceDate(e.date)}${ps?' • '+esc(ps):''}</div></div><div class="ramt"><div class="a ${T.dir} num">${T.dir==='in'?'+':'−'}${fmt(e.amount)}</div></div></div>`;}).join('')||'<div class="empty"><p>Koi entry nahi.</p></div>';
+  openScrim('partyScrim');
+}
+function closeParty(){closeScrim('partyScrim');}
+function sharePartyBtn(){
+  const name=pdCurrent,v=partyBalances()[name]||0;let msg;
+  if(v>0.5)msg=`Namaste ${name} ji, aap par ₹${Math.round(v).toLocaleString('en-IN')} baaki hai. Kripya jald dene ki kripa karein. Dhanyavaad.`;
+  else if(v<-0.5)msg=`Namaste ${name} ji, mujhe aapko ₹${Math.round(-v).toLocaleString('en-IN')} dene hain.`;
+  else msg=`Namaste ${name} ji, hamara hisab barabar hai.`;
+  if(navigator.share){navigator.share({text:msg}).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>toast('Copy ho gaya 📋 — WhatsApp me paste karo')).catch(()=>toast(msg));}
+  else toast('Copy: '+msg);
+}
+
+/* ---------- scrim / dialog ---------- */
+function openScrim(id){document.getElementById(id).classList.add('show');document.body.style.overflow='hidden';}
+function closeScrim(id){document.getElementById(id).classList.remove('show');document.body.style.overflow='';}
+function closeSheet(){closeScrim('sheetScrim');}
+document.querySelectorAll('.scrim').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){s.classList.remove('show');document.body.style.overflow='';}}));
+let dlgYesHandler=null;
+function askConfirm(msg,onYes,yesLabel,danger){danger=(danger!==false);document.getElementById('dlgMsg').textContent=msg;document.getElementById('dlgInputWrap').style.display='none';const y=document.getElementById('dlgYes');y.textContent=yesLabel||'Haan';y.className='btn '+(danger?'danger':'primary');dlgYesHandler=onYes;document.getElementById('confirmScrim').classList.add('show');}
+function askPrompt(msg,ph,onOk){document.getElementById('dlgMsg').textContent=msg;document.getElementById('dlgInputWrap').style.display='block';const inp=document.getElementById('dlgInput');inp.value='';inp.placeholder=ph||'';const y=document.getElementById('dlgYes');y.textContent='Add';y.className='btn primary';dlgYesHandler=function(){const v=inp.value.trim();if(v)onOk(v);};document.getElementById('confirmScrim').classList.add('show');setTimeout(()=>inp.focus(),250);}
+function dlgConfirm(){const h=dlgYesHandler;closeDlg();if(h)h();}
+function closeDlg(){document.getElementById('confirmScrim').classList.remove('show');dlgYesHandler=null;}
+
+const menu=document.getElementById('menu');
+document.getElementById('menuBtn').addEventListener('click',e=>{e.stopPropagation();menu.classList.toggle('show');});
+document.addEventListener('click',()=>menu.classList.remove('show'));
+menu.addEventListener('click',e=>e.stopPropagation());
+
+/* ---------- backup / CSV ---------- */
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hisab-kitab-backup-'+todayISO()+'.json';a.click();menu.classList.remove('show');toast('Backup download ho gaya 💾');}
+function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result);if(!d.entries)throw 0;if(!d.tags)d.tags=['Business','Personal','Papa'];if(!d.accounts)d.accounts=['Cash','Bank','UPI'];}catch(e){toast('File theek nahi hai ❌');ev.target.value='';return;}ev.target.value='';askConfirm('Ye backup load karne se abhi ka data badal jaayega. Aage badhe?',function(){data=d;save();render();toast('Backup load ho gaya ✅');},'Haan, load karo');};r.readAsText(f);}
+function csvCell(v){v=String(v==null?'':v);if(/[",\n]/.test(v))v='"'+v.replace(/"/g,'""')+'"';return v;}
+function exportCSV(){
+  menu.classList.remove('show');
+  const head=['Tareekh','Type','Naam/Jagah','Khaata','Account','Aaya','Gaya','Note'];
+  const rows=data.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>{
+    let typ,party=e.party||'',acc=e.acc||'',inn='',out='';
+    if(e.type==='transfer'){typ='Transfer';party=e.from+' → '+e.to;acc='';}
+    else{typ=TYPES[e.type].label;if(TYPES[e.type].dir==='in')inn=e.amount;else out=e.amount;}
+    return [e.date,typ,party,e.tag||'',acc,inn,out,e.note||''].map(csvCell).join(',');
+  });
+  const csv='\ufeff'+head.join(',')+'\n'+rows.join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hisab-kitab-'+todayISO()+'.csv';a.click();toast('Excel/CSV nikal gayi 📊');
+}
+function wipeAll(){menu.classList.remove('show');askConfirm('SAB data hamesha ke liye mit jaayega. Backup le liya? Pakka mitaana hai?',function(){data={entries:[],tags:['Business','Personal','Papa'],accounts:['Cash','Bank','UPI']};save();render();toast('Sab saaf ho gaya');},'Haan, sab mitao');}
+
+save();
+document.getElementById('printDate').textContent='Banaya: '+niceDate(todayISO())+'   |   Kul paisa: '+fmtCash(cashTotal());
+render();
+</script>
+</body>
+</html>
