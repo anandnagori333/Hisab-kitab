@@ -1406,7 +1406,7 @@ function exportData(){
   /* installed iOS app me native share sabse achha */
   try{const file=new File([json],fname,{type:'application/json'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:'Stock Hisab Backup'}).then(markBackupDone).catch(()=>openDL(json,fname));return;}
+      navigator.share({files:[file]}).then(markBackupDone).catch(()=>openDL(json,fname));return;}
   }catch(e){}
   openDL(json,fname);
 }
