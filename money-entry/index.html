@@ -309,7 +309,7 @@ function backup(){const d=new Date();const tm=t12(nowTime()).replace(':','-');
  const data={app:'Money Entry',saved:d.toISOString(),count:D.txns.length,v:2,txns:D.txns};
  try{localStorage.setItem(KEY+'_lastbk',d.toISOString())}catch(e){}
  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const file=new File([blob],name,{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}
+ if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 $('fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.txns))throw 0;
