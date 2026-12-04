@@ -2,6 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -105,7 +107,7 @@ input:focus{outline:2px solid var(--pr);border-color:transparent}
 
 <script>
 "use strict";
-const KEY='paisa_bahi_v1', PASS='9828';
+const KEY='paisa_bahi_v1', PASS='9828', VER='2026.12.04-4';
 const T={
  in:{l:'Paisa Aaya',s:'Aaya',ic:'↓',c:'var(--in)',sg:1,pq:'Kisse aaya?'},
  out:{l:'Paisa Gaya',s:'Gaya',ic:'↑',c:'var(--out)',sg:-1,pq:'Kisko diya?'},
@@ -258,6 +260,7 @@ function vMore(){return header('Backup')+`<div class="wrap">
  <div class="card"><div class="note" style="margin-bottom:10px">Saara data sirf isi phone me save hai. Hafte me ek baar backup le kar WhatsApp/Drive pe rakh lo.<br>Total entries: <b>${D.txns.length}</b><br>Last backup: <b>${lastBk()}</b></div>
  <button class="btn" onclick="backup()">⬇️ Backup Download / Share</button>
  <button class="btn sec2" onclick="askPass(()=>$('fileIn').click())">⬆️ Backup se Restore</button></div>
+ <div class="card"><div class="note">App version: <b>${VER}</b> · <a style="color:var(--pr);font-weight:600" onclick="checkUpdate(1)">Update check karo</a></div></div>
  <div class="card"><div class="note">iPhone pe app jaisa: Safari → <b>Share</b> (⬆️) → <b>Add to Home Screen</b>.</div></div></div>`}
 
 /* ---------- tabs ---------- */
@@ -336,7 +339,16 @@ $('fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return
  x.fillStyle='#fff';x.font='bold 112px -apple-system,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('₹',90,96);
  $('ati').href=c.toDataURL('image/png')}catch(e){}})();
 
-render();
+/* ---------- auto update ---------- */
+let upBusy=0;
+function checkUpdate(manual){if(upBusy||location.protocol==='file:')return;upBusy=1;
+ fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(tx=>{upBusy=0;
+  const m=tx.match(/VER='([^']+)'/);if(!m)return;
+  if(m[1]!==VER){toast('⬆️ Naya update aa raha hai...');setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(m[1])),700)}
+  else if(manual)toast('✓ Latest version hai')}).catch(()=>{upBusy=0;if(manual)toast('Internet nahi hai')})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+
+render();checkUpdate();
 </script>
 </body>
 </html>
