@@ -107,7 +107,7 @@ input:focus{outline:2px solid var(--pr);border-color:transparent}
 
 <script>
 "use strict";
-const KEY='paisa_bahi_v1', PASS='9828', VER='2026.12.04-4';
+const KEY='paisa_bahi_v1', PASS='9828', VER='2026.12.04-5';
 const T={
  in:{l:'Paisa Aaya',s:'Aaya',ic:'↓',c:'var(--in)',sg:1,pq:'Kisse aaya?'},
  out:{l:'Paisa Gaya',s:'Gaya',ic:'↑',c:'var(--out)',sg:-1,pq:'Kisko diya?'},
@@ -130,7 +130,7 @@ const PER=[['all','Sab'],['today','Aaj'],['yday','Kal'],['week','7 Din'],['month
 function def(){return{v:2,txns:[]}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.txns))return{v:2,txns:x.txns}}catch(e){}return def()}
 let D=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('⚠️ Save nahi hua')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('⚠️ Save nahi hua')}driveDirty()}
 
 let S={tab:'home',party:null,f:{per:'all',type:'all',q:'',from:'',to:''},uf:'all'};
 
@@ -200,7 +200,7 @@ function header(title,back){return`<div class="top">${back?`<button class="back"
 function lenaDena(){const ps=parties();return[ps.filter(p=>p.net>0).reduce((s,p)=>s+p.net,0),ps.filter(p=>p.net<0).reduce((s,p)=>s-p.net,0)]}
 
 function vHome(){const[lena,dena]=lenaDena();const rec=sorted(D.txns).slice(0,10);
- return header('Money Entry')+`<div class="wrap">
+ return header('Money Entry')+`<div class="wrap">${driveLine()}
  <div class="card hero"><div class="row">
  <div class="mini" onclick="goUdhar('lena')"><span class="lbl">Lena Hai (logo se)</span><b>${inr(lena)}</b></div>
  <div class="mini" onclick="goUdhar('dena')"><span class="lbl">Dena Hai (logo ko)</span><b>${inr(dena)}</b></div></div></div>
@@ -260,6 +260,13 @@ function vMore(){return header('Backup')+`<div class="wrap">
  <div class="card"><div class="note" style="margin-bottom:10px">Saara data sirf isi phone me save hai. Hafte me ek baar backup le kar WhatsApp/Drive pe rakh lo.<br>Total entries: <b>${D.txns.length}</b><br>Last backup: <b>${lastBk()}</b></div>
  <button class="btn" onclick="backup()">⬇️ Backup Download / Share</button>
  <button class="btn sec2" onclick="askPass(()=>$('fileIn').click())">⬆️ Backup se Restore</button></div>
+ <div class="card"><h3 style="margin:0 0 6px;font-size:15px">☁️ Google Drive Auto Backup</h3>
+ ${DV.url?`<div class="note" style="margin-bottom:10px">Har entry save hote hi Drive ke <b>"Money Entry Backup"</b> folder me apne aap backup chala jata hai.<br>Status: <b>${driveStatus()}</b></div>
+ <button class="btn" onclick="driveSync(1)">🔄 Abhi Drive pe backup karo</button>
+ <button class="btn red" onclick="askPass(driveOff,'Drive backup band karne ke liye password')">Drive backup band karo</button>`
+ :`<div class="note" style="margin-bottom:10px">Setup ke baad har entry ka backup apne aap Google Drive me jayega. Script deploy karke jo <b>Web app URL</b> mile, wo yahan daalo:</div>
+ <div class="f"><input id="durl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off"></div>
+ <button class="btn" onclick="driveConnect()">🔗 Connect karo</button>`}</div>
  <div class="card"><div class="note">App version: <b>${VER}</b> · <a style="color:var(--pr);font-weight:600" onclick="checkUpdate(1)">Update check karo</a></div></div>
  <div class="card"><div class="note">iPhone pe app jaisa: Safari → <b>Share</b> (⬆️) → <b>Add to Home Screen</b>.</div></div></div>`}
 
@@ -339,6 +346,38 @@ $('fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return
  x.fillStyle='#fff';x.font='bold 112px -apple-system,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('₹',90,96);
  $('ati').href=c.toDataURL('image/png')}catch(e){}})();
 
+/* ---------- google drive auto backup ---------- */
+const DKEY=KEY+'_drive';
+let DV=(()=>{try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){return{}}})();
+function dvSave(){try{localStorage.setItem(DKEY,JSON.stringify(DV))}catch(e){}}
+let dTimer=null,dBusy=false;
+function dPayload(){return JSON.stringify({key:DV.key,data:{app:'Money Entry',saved:new Date().toISOString(),count:D.txns.length,v:2,txns:D.txns}})}
+function driveDirty(){if(!DV.url)return;DV.dirty=true;dvSave();clearTimeout(dTimer);dTimer=setTimeout(()=>driveSync(),1500)}
+function fmtAt(x){if(!x)return'';const d=new Date(x);return(iso(d)===today()?'Aaj ':dmy(iso(d))+' ')+t12(pad(d.getHours())+':'+pad(d.getMinutes()))}
+function driveStatus(){if(dBusy)return'⏳ Bhej raha hai...';if(DV.err)return'⚠️ '+DV.err+(DV.last?' (last ✓ '+fmtAt(DV.last)+')':'');
+ if(DV.dirty)return'⏳ Baaki hai — internet aate hi jayega';return DV.last?'✓ '+fmtAt(DV.last):'Abhi tak nahi'}
+function driveLine(){if(!DV.url)return'';const bad=DV.err||DV.dirty;
+ return`<div onclick="setTab('more')" style="font-size:12px;margin:-4px 2px 8px;color:${DV.err?'var(--out)':bad?'#c2410c':'var(--in)'};font-weight:600">☁️ Drive backup: ${esc(driveStatus())}</div>`}
+function driveSync(manual){if(!DV.url||dBusy)return;
+ if(!navigator.onLine){DV.dirty=true;dvSave();if(manual)toast('Internet nahi hai — baad me jayega');return}
+ dBusy=true;DV.dirty=false;refreshDV();
+ fetch(DV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:dPayload(),redirect:'follow'})
+ .then(r=>r.json()).then(j=>{dBusy=false;
+   if(j&&j.ok){DV.last=j.at||new Date().toISOString();DV.err='';dvSave();if(manual)toast('✓ Drive pe backup ho gaya');}
+   else{DV.dirty=true;DV.err=(j&&j.err)||'Drive ne mana kiya';dvSave();if(manual)toast('⚠️ '+DV.err)}refreshDV()})
+ .catch(e=>{dBusy=false;DV.dirty=true;DV.err='Drive tak nahi pahuncha';dvSave();refreshDV();if(manual)toast('⚠️ Drive tak nahi pahuncha')})}
+function refreshDV(){if(S.tab==='more'||S.tab==='home'){if(!$('ov').classList.contains('show'))render()}}
+function driveConnect(){const u=($('durl').value||'').trim();
+ if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)){toast('Sahi Web app URL daalo');return}
+ const a=new Uint8Array(16);crypto.getRandomValues(a);
+ DV={url:u,key:DV.key||Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};dvSave();render();driveSync(1)}
+function driveOff(){DV={key:DV.key};dvSave();render();toast('Drive backup band')}
+function flushOnHide(){if(!DV.url||!DV.dirty||!navigator.sendBeacon)return;
+ try{if(navigator.sendBeacon(DV.url,new Blob([dPayload()],{type:'text/plain;charset=utf-8'}))){DV.err='';dvSave()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushOnHide();else if(DV.dirty)driveSync()});
+window.addEventListener('pagehide',flushOnHide);
+window.addEventListener('online',()=>{if(DV.dirty)driveSync()});
+
 /* ---------- auto update ---------- */
 let upBusy=0;
 function checkUpdate(manual){if(upBusy||location.protocol==='file:')return;upBusy=1;
@@ -348,7 +387,7 @@ function checkUpdate(manual){if(upBusy||location.protocol==='file:')return;upBus
   else if(manual)toast('✓ Latest version hai')}).catch(()=>{upBusy=0;if(manual)toast('Internet nahi hai')})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 
-render();checkUpdate();
+render();checkUpdate();if(DV.url&&DV.dirty)setTimeout(()=>driveSync(),2000);
 </script>
 </body>
 </html>
