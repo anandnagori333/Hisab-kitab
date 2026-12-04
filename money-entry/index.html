@@ -83,6 +83,14 @@ input:focus{outline:2px solid var(--pr);border-color:transparent}
 .toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
 .search{margin-bottom:8px}
+.tx .m span.pend{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;font-size:11px;font-weight:700;padding:1px 7px;border-radius:8px;margin-top:3px}
+.acts .ok{color:#fff;background:var(--ud);border-color:var(--ud)}
+.pcard{background:#fff7ed;border:1.5px solid #fdba74;display:flex;align-items:center;gap:10px}
+.pcard b{font-size:18px;color:#c2410c}
+.tog{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1.5px dashed #fdba74;background:#fff;font-weight:600;width:100%;text-align:left}
+.tog.on{background:#fff7ed;border-style:solid;color:#c2410c}
+.tog .bx{width:22px;height:22px;border-radius:6px;border:2px solid #fdba74;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.tog.on .bx{background:var(--ud);border-color:var(--ud);color:#fff}
 .pass{text-align:center;font-size:28px!important;letter-spacing:12px;font-weight:700}
 .c-in{color:var(--in)}.c-out{color:var(--out)}
 .note{font-size:12px;color:var(--mu);line-height:1.5}
@@ -177,10 +185,14 @@ function partyNames(){return[...new Set(D.txns.map(t=>(t.party||'').trim()).filt
 function txRow(t,showDate){const ty=T[t.t];
  const sub=[ty.s,t.mode,(showDate?dmy(t.date)+' ':'')+t12(tOf(t))].filter(Boolean).join(' · ');
  return `<div class="tx"><div class="r1"><div class="dot" style="background:${ty.c}">${ty.ic}</div>
- <div class="m"><b>${esc(t.party||ty.l)}</b><span>${esc(sub)}</span>${t.note?`<span>📝 ${esc(t.note)}</span>`:''}</div>
+ <div class="m"><b>${esc(t.party||ty.l)}</b><span>${esc(sub)}</span>${t.note?`<span>📝 ${esc(t.note)}</span>`:''}${pendBadge(t)}</div>
  <div class="amt" style="color:${ty.sg>0?'var(--in)':'var(--out)'}">${ty.sg>0?'+':'−'}${inr(t.amt)}</div></div>
- <div class="acts"><button onclick="editTx('${t.id}')">✏️ Edit</button><button class="d" onclick="delTx('${t.id}')">🗑️ Delete</button></div></div>`}
+ ${acts(t)}</div>`}
 
+const acts=t=>`<div class="acts">${t.pend?`<button class="ok" onclick="markDone('${t.id}')">✓ Likhwa diya</button>`:''}<button onclick="editTx('${t.id}')">✏️ Edit</button><button class="d" onclick="delTx('${t.id}')">🗑️ Delete</button></div>`;
+const pendBadge=t=>t.pend?`<span class="pend">📌 Likhwana baaki</span>`:'';
+function markDone(id){const t=D.txns.find(x=>x.id===id);if(!t)return;t.pend=false;t.doneAt=Date.now();save();render();toast('✓ Likhwa diya — pending se hat gaya')}
+function goPending(){S.f={per:'all',type:'pend',q:'',from:'',to:''};setTab('list')}
 function header(title,back){return`<div class="top">${back?`<button class="back" onclick="${back}">‹</button>`:''}<h1>${esc(title)}</h1></div>`}
 
 function lenaDena(){const ps=parties();return[ps.filter(p=>p.net>0).reduce((s,p)=>s+p.net,0),ps.filter(p=>p.net<0).reduce((s,p)=>s-p.net,0)]}
@@ -190,12 +202,13 @@ function vHome(){const[lena,dena]=lenaDena();const rec=sorted(D.txns).slice(0,10
  <div class="card hero"><div class="row">
  <div class="mini" onclick="goUdhar('lena')"><span class="lbl">Lena Hai (logo se)</span><b>${inr(lena)}</b></div>
  <div class="mini" onclick="goUdhar('dena')"><span class="lbl">Dena Hai (logo ko)</span><b>${inr(dena)}</b></div></div></div>
+ ${(()=>{const pd=D.txns.filter(t=>t.pend);return pd.length?`<div class="card pcard" onclick="goPending()"><div style="font-size:26px">📌</div><div style="flex:1"><div class="lbl" style="color:#9a3412;font-weight:600">Hisab me likhwana baaki</div><b>${pd.length} entry · ${inr(pd.reduce((s,t)=>s+t.amt,0))}</b></div><div style="font-size:22px;color:#c2410c">›</div></div>`:''})()}
  <div class="grid" style="grid-template-columns:1fr 1fr">${GORDER.map(g=>gBtn(g)).join('')}</div>
  <div class="sec"><h3>Recent Entries</h3><a onclick="setTab('list')">Sab dekho ›</a></div>
  <div class="card" style="padding:4px 12px">${rec.length?rec.map(t=>txRow(t,1)).join(''):'<div class="empty">Abhi koi entry nahi.<br>Upar se button dabao aur pehli entry karo 👆</div>'}</div></div>`}
 
 function filtered(){const f=S.f,r=range(f.per,f.from,f.to),q=f.q.trim().toLowerCase();
- return sorted(D.txns.filter(t=>inRange(t,r)&&(f.type==='all'||gOf(t.t)===f.type)&&(!q||[t.party,t.note,t.mode,T[t.t].l,String(t.amt),dmy(t.date)].join(' ').toLowerCase().includes(q))))}
+ return sorted(D.txns.filter(t=>inRange(t,r)&&(f.type==='all'||(f.type==='pend'?t.pend:gOf(t.t)===f.type))&&(!q||[t.party,t.note,t.mode,T[t.t].l,String(t.amt),dmy(t.date)].join(' ').toLowerCase().includes(q))))}
 function listBody(){const list=filtered();let html='',cur='',grp=[];
  const flush=()=>{if(!grp.length)return;html+=`<div class="dayh"><span>${dayLabel(cur)}</span><span>${grp.length} entry</span></div><div class="card" style="padding:2px 12px;margin-bottom:4px">${grp.map(t=>txRow(t)).join('')}</div>`;grp=[]};
  list.forEach(t=>{if(t.date!==cur){flush();cur=t.date}grp.push(t)});flush();
@@ -207,7 +220,7 @@ function vList(){const f=S.f;
  <div class="search"><input id="q" placeholder="🔍 Naam, note, amount search..." value="${esc(f.q)}" oninput="S.f.q=this.value;$('lres').innerHTML=listBody()"></div>
  <div class="chips">${PER.map(([k,l])=>`<button class="chip ${f.per===k?'on':''}" onclick="S.f.per='${k}';render()">${l}</button>`).join('')}</div>
  ${f.per==='custom'?`<div class="row" style="margin-bottom:8px"><input type="date" value="${f.from}" onchange="S.f.from=this.value;render()"><input type="date" value="${f.to}" onchange="S.f.to=this.value;render()"></div>`:''}
- <div class="chips"><button class="chip ${f.type==='all'?'on':''}" onclick="S.f.type='all';render()">Sab Type</button>${GORDER.map(k=>`<button class="chip ${f.type===k?'on':''}" onclick="S.f.type='${k}';render()">${G[k].l}</button>`).join('')}</div>
+ <div class="chips"><button class="chip ${f.type==='all'?'on':''}" onclick="S.f.type='all';render()">Sab Type</button><button class="chip ${f.type==='pend'?'on':''}" style="${f.type==='pend'?'background:var(--ud);border-color:var(--ud)':'color:#c2410c'}" onclick="S.f.type='pend';render()">📌 Likhwana baaki (${D.txns.filter(t=>t.pend).length})</button>${GORDER.map(k=>`<button class="chip ${f.type===k?'on':''}" onclick="S.f.type='${k}';render()">${G[k].l}</button>`).join('')}</div>
  <div id="lres">${listBody()}</div></div>`}
 
 function vUdhar(){const all=parties();
@@ -232,8 +245,8 @@ function vParty(){const name=S.party,k=pkey(name);
  <div class="grid" style="grid-template-columns:1fr 1fr">${['ud','ul'].map(g=>gBtn(g,'min-height:60px',q)).join('')}</div>
  <button class="btn sec2" style="margin-top:10px" onclick="shareParty('${q}')">📲 WhatsApp pe hisab bhejo</button>
  <div class="sec"><h3>Poora Hisab</h3></div>
- <div class="card" style="padding:2px 12px">${rows.map(({t,run})=>{const ty=T[t.t];return`<div class="tx"><div class="r1"><div class="dot" style="background:${ty.c}">${ty.ic}</div><div class="m"><b>${ty.l}</b><span>${dmy(t.date)} ${t12(tOf(t))} · ${t.mode}</span>${t.note?`<span>📝 ${esc(t.note)}</span>`:''}</div><div class="amt">${inr(t.amt)}${ty.u?`<small>${run>0.004?'lena ':run<-0.004?'dena ':''}${inr(Math.abs(run))}</small>`:''}</div></div>
- <div class="acts"><button onclick="editTx('${t.id}')">✏️ Edit</button><button class="d" onclick="delTx('${t.id}')">🗑️ Delete</button></div></div>`}).join('')||'<div class="empty">Koi entry nahi</div>'}</div></div>`}
+ <div class="card" style="padding:2px 12px">${rows.map(({t,run})=>{const ty=T[t.t];return`<div class="tx"><div class="r1"><div class="dot" style="background:${ty.c}">${ty.ic}</div><div class="m"><b>${ty.l}</b><span>${dmy(t.date)} ${t12(tOf(t))} · ${t.mode}</span>${t.note?`<span>📝 ${esc(t.note)}</span>`:''}${pendBadge(t)}</div><div class="amt">${inr(t.amt)}${ty.u?`<small>${run>0.004?'lena ':run<-0.004?'dena ':''}${inr(Math.abs(run))}</small>`:''}</div></div>
+ ${acts(t)}</div>`}).join('')||'<div class="empty">Koi entry nahi</div>'}</div></div>`}
 function openParty(n){S.party=n;S.tab='udhar';render();scrollTo(0,0)}
 function shareParty(name){const k=pkey(name);const tx=D.txns.filter(t=>pkey(t.party)===k&&T[t.t].u).sort((a,b)=>skey(a)<skey(b)?-1:1);
  let run=0;const lines=tx.map(t=>{run+=T[t.t].u*t.amt;return`${dmy(t.date)}  ${T[t.t].l}  ${inr(t.amt)}${t.note?' ('+t.note+')':''}`});
@@ -277,6 +290,7 @@ function drawForm(){const ty=T[F.t];const names=partyNames();
  <div class="f"><label>Time</label><input type="time" value="${F.time}" onchange="F.time=this.value"></div></div>
  <div class="f"><label>Kaise?</label><div class="seg">${MODES.map(m=>`<button class="${F.mode===m?'on':''}" onclick="F.mode='${m}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${m}</button>`).join('')}</div></div>
  <div class="f"><label>Note (optional)</label><input placeholder="Kis kaam ka, bill no..." value="${esc(F.note)}" oninput="F.note=this.value"></div>
+ <div class="f"><button class="tog ${F.pend?'on':''}" onclick="F.pend=!F.pend;this.classList.toggle('on',F.pend);this.querySelector('.bx').textContent=F.pend?'✓':''"><span class="bx">${F.pend?'✓':''}</span><span>📌 Baad me hisab me likhwana hai<br><small style="font-weight:400;color:var(--mu)">Pending list me dikhega jab tak "Likhwa diya" na karo</small></span></button></div>
  <button class="btn" style="background:${ty.c}" onclick="saveF()">✓ Save Karo</button>
  <button class="btn sec2" onclick="closeSheet()">Cancel</button>`);
  partyHint();if(!F.id)setTimeout(()=>{const a=$('fa');a&&a.focus()},250)}
@@ -286,7 +300,7 @@ function saveF(){const amt=Math.round(parseFloat(F.amt)*100)/100;
  if(!(amt>0)){toast('Amount likho');$('fa').focus();return}
  const party=(F.party||'').trim();if(T[F.t].req&&!party){toast('Naam likhna zaroori hai');$('fp').focus();return}
  const ex=D.txns.find(x=>x.id!==F.id&&pkey(x.party)===pkey(party));const pname=ex?ex.party.trim():party;
- const rec={id:F.id||uid(),t:F.t,amt,date:F.date||today(),time:F.time||nowTime(),mode:F.mode,party:pname,note:(F.note||'').trim(),ts:F.ts||Date.now()};
+ const rec={id:F.id||uid(),t:F.t,amt,date:F.date||today(),time:F.time||nowTime(),mode:F.mode,party:pname,note:(F.note||'').trim(),pend:!!F.pend,ts:F.ts||Date.now()};
  const i=D.txns.findIndex(x=>x.id===rec.id);if(i>=0)D.txns[i]=rec;else D.txns.push(rec);
  save();closeSheet();render();toast(`✓ ${T[rec.t].l} ${inr(amt)} save hua`)}
 
