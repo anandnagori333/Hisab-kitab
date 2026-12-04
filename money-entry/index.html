@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Money Entry">
+<meta name="theme-color" content="#0f766e">
+<title>Money Entry</title>
+<link rel="apple-touch-icon" id="ati" href="">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e5e7eb;--pr:#0f766e;
+--in:#16a34a;--out:#dc2626;--ud:#ea580c;--ul:#2563eb;--wm:#0d9488;--wd:#7c3aed;
+--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding-top:var(--st);padding-bottom:calc(70px + var(--sb))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;font-size:16px;color:var(--tx);width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;-webkit-appearance:none;appearance:none}
+input:focus{outline:2px solid var(--pr);border-color:transparent}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 8px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:22px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{font-size:26px;line-height:1;padding:0 6px 0 0;color:var(--pr)}
+.wrap{padding:0 14px 20px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.mini{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+.mini b{display:block;font-size:22px}
+.lbl{font-size:12px;color:var(--mu)}
+.hero .lbl{color:#fff;opacity:.9}
+.stat b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qa{border-radius:14px;padding:12px 6px;text-align:center;font-weight:600;font-size:13px;color:#fff;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.qa i{font-style:normal;font-size:20px;line-height:1}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px}
+.sec h3{margin:0;font-size:16px}.sec a{color:var(--pr);font-size:14px;font-weight:600}
+.tx{padding:11px 2px;border-bottom:1px solid var(--ln)}
+.tx:last-child{border-bottom:0}
+.tx .r1{display:flex;align-items:center;gap:10px}
+.dot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none;font-size:15px}
+.tx .m{flex:1;min-width:0}
+.tx .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tx .m span{font-size:12px;color:var(--mu);display:block}
+.amt{font-weight:700;text-align:right;white-space:nowrap}
+.amt small{display:block;font-weight:400;font-size:11px;color:var(--mu)}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.acts button{font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px;border:1px solid var(--ln);background:#fff}
+.acts .d{color:var(--out);border-color:#fecaca}
+.dayh{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);padding:12px 4px 4px;font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 12px;border-radius:20px;background:#fff;border:1px solid var(--ln);font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.empty{text-align:center;color:var(--mu);padding:28px 10px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--ln);display:flex;padding-bottom:var(--sb);z-index:20}
+.tabs button{flex:1;padding:8px 0 6px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+.tabs button i{font-style:normal;font-size:20px;line-height:1}
+.tabs button.on{color:var(--pr)}
+.tabs .plus span{width:50px;height:50px;border-radius:50%;background:var(--pr);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 4px 12px rgba(15,118,110,.4)}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;display:none;align-items:flex-end}
+.ov.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:8px 16px calc(18px + var(--sb));-webkit-overflow-scrolling:touch}
+.grab{width:40px;height:5px;background:#cbd5e1;border-radius:3px;margin:4px auto 10px}
+.sheet h2{margin:2px 0 12px;font-size:19px}
+.f{margin-bottom:12px}.f>label{display:block;font-size:13px;color:var(--mu);margin:0 0 5px 2px;font-weight:600}
+.amtin{font-size:28px!important;font-weight:700;padding:12px!important}
+.words{font-size:12px;color:var(--pr);margin:5px 2px 0;min-height:16px}
+.seg{display:flex;background:#e2e8f0;border-radius:10px;padding:3px}
+.seg button{flex:1;padding:9px 4px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mu)}
+.seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.tbtn{padding:9px 4px;border-radius:10px;font-size:12.5px;font-weight:700;border:2px solid transparent;background:#fff}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--pr);color:#fff;font-weight:700;font-size:16px;text-align:center}
+.btn.sec2{background:#fff;color:var(--tx);border:1px solid var(--ln)}
+.btn.red{background:#fff;color:var(--out);border:1px solid #fecaca}
+.btn+.btn{margin-top:8px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sug button{padding:6px 10px;background:#fff;border:1px solid var(--ln);border-radius:16px;font-size:13px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln)}.kv:last-child{border:0}
+.kv span{color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.search{margin-bottom:8px}
+.pass{text-align:center;font-size:28px!important;letter-spacing:12px;font-weight:700}
+.c-in{color:var(--in)}.c-out{color:var(--out)}
+.note{font-size:12px;color:var(--mu);line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+
+<script>
+"use strict";
+const KEY='paisa_bahi_v1', PASS='9828';
+const T={
+ in:{l:'Paisa Aaya',s:'Aaya',ic:'↓',c:'var(--in)',sg:1,pq:'Kisse aaya?'},
+ out:{l:'Paisa Gaya',s:'Gaya',ic:'↑',c:'var(--out)',sg:-1,pq:'Kisko diya?'},
+ ud:{l:'Udhar Diya',s:'Udhar Diya',ic:'→',c:'var(--ud)',sg:-1,pq:'Kisko udhar diya?',req:1,u:1},
+ ul:{l:'Udhar Liya',s:'Udhar Liya',ic:'←',c:'var(--ul)',sg:1,pq:'Kisse udhar liya?',req:1,u:-1},
+ wm:{l:'Udhar Wapas Mila',s:'Wapas Mila',ic:'⤶',c:'var(--wm)',sg:1,pq:'Kisne wapas diya?',req:1,u:-1},
+ wd:{l:'Udhar Chukaya',s:'Chukaya',ic:'⤷',c:'var(--wd)',sg:-1,pq:'Kisko wapas diya?',req:1,u:1}
+};
+const TORDER=['in','out','ud','ul','wm','wd'];
+const G={in:{l:'Paisa Aaya',sub:'Kahi se paisa aaya',ic:'↓',c:'var(--in)',ts:['in']},
+ out:{l:'Paisa Gaya',sub:'Kahi paisa diya / kharcha',ic:'↑',c:'var(--out)',ts:['out']},
+ ud:{l:'Udhar Diya',sub:'Diya + Wapas Mila',ic:'→',c:'var(--ud)',ts:['ud','wm']},
+ ul:{l:'Udhar Liya',sub:'Liya + Chukaya',ic:'←',c:'var(--ul)',ts:['ul','wd']}};
+const GORDER=['in','out','ud','ul'];
+const gOf=t=>({wm:'ud',wd:'ul'})[t]||t;
+const gBtn=(g,extra,party)=>`<button class="qa" style="background:${G[g].c};${extra||''}" onclick="openForm('${g}',null,'${party||''}')"><i>${G[g].ic}</i>${G[g].l}<small style="font-weight:500;font-size:11px;opacity:.9">${G[g].sub}</small></button>`;
+const MODES=['Cash','Bank/UPI'];
+const PER=[['all','Sab'],['today','Aaj'],['yday','Kal'],['week','7 Din'],['month','Is Mahine'],['lmonth','Pichhla Mahina'],['custom','Custom']];
+
+function def(){return{v:2,txns:[]}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.txns))return{v:2,txns:x.txns}}catch(e){}return def()}
+let D=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('⚠️ Save nahi hua')}}
+
+let S={tab:'home',party:null,f:{per:'all',type:'all',q:'',from:'',to:''},uf:'all'};
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jq=s=>esc(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+const inr=n=>'₹'+(Math.round((+n||0)*100)/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const nowTime=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dmy=s=>{if(!s)return'';const[a,b,c]=s.split('-');return c+'/'+b+'/'+a};
+const tOf=t=>t.time||(t.ts?(d=>pad(d.getHours())+':'+pad(d.getMinutes()))(new Date(t.ts)):'');
+const t12=s=>{if(!s)return'';let[h,m]=s.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+ap};
+const DAYS=['Ravi','Som','Mangal','Budh','Guru','Shukra','Shani'];
+function dayLabel(s){const y=new Date();y.setDate(y.getDate()-1);
+ if(s===today())return'Aaj · '+dmy(s);if(s===iso(y))return'Kal · '+dmy(s);
+ return DAYS[new Date(s+'T00:00').getDay()]+'var · '+dmy(s)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pkey=s=>String(s||'').trim().toLowerCase();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+
+function words(num){num=Math.floor(Math.abs(+num||0));if(!num)return'';
+ const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+ const b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=n=>n<20?a[n]:b[Math.floor(n/10)]+(n%10?' '+a[n%10]:'');
+ const three=n=>(n>=100?a[Math.floor(n/100)]+' Hundred'+(n%100?' ':''):'')+(n%100?two(n%100):'');
+ let out=[];const cr=Math.floor(num/1e7);num%=1e7;const lk=Math.floor(num/1e5);num%=1e5;const th=Math.floor(num/1e3);num%=1e3;
+ if(cr)out.push((cr>99?three(cr):two(cr))+' Crore');if(lk)out.push(two(lk)+' Lakh');if(th)out.push(two(th)+' Thousand');if(num)out.push(three(num));
+ return 'Rupees '+out.join(' ')+' Only'}
+
+function range(p,from,to){const n=new Date();let a=null,b=null;
+ if(p==='today'){a=b=today()}
+ else if(p==='yday'){const y=new Date();y.setDate(y.getDate()-1);a=b=iso(y)}
+ else if(p==='week'){const y=new Date();y.setDate(y.getDate()-6);a=iso(y);b=today()}
+ else if(p==='month'){a=iso(new Date(n.getFullYear(),n.getMonth(),1));b=today()}
+ else if(p==='lmonth'){a=iso(new Date(n.getFullYear(),n.getMonth()-1,1));b=iso(new Date(n.getFullYear(),n.getMonth(),0))}
+ else if(p==='custom'){a=from||null;b=to||null}
+ return[a,b]}
+const inRange=(t,[a,b])=>(!a||t.date>=a)&&(!b||t.date<=b);
+const skey=t=>t.date+' '+tOf(t)+' '+String(t.ts||0).padStart(15,'0');
+const sorted=arr=>arr.slice().sort((x,y)=>skey(x)<skey(y)?1:-1);
+
+function parties(){const map={};
+ D.txns.forEach(t=>{const k=pkey(t.party);if(!k)return;
+  if(!map[k])map[k]={name:t.party.trim(),net:0,last:'',cnt:0};
+  const p=map[k];p.cnt++;if(t.date>p.last)p.last=t.date;if(T[t.t].u)p.net+=T[t.t].u*t.amt});
+ return Object.values(map)}
+function totals(list){const r={};TORDER.forEach(k=>r[k]=0);list.forEach(t=>r[t.t]+=t.amt);return r}
+function partyNames(){return[...new Set(D.txns.map(t=>(t.party||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+
+/* ---------- views ---------- */
+function txRow(t,showDate){const ty=T[t.t];
+ const sub=[ty.s,t.mode,(showDate?dmy(t.date)+' ':'')+t12(tOf(t))].filter(Boolean).join(' · ');
+ return `<div class="tx"><div class="r1"><div class="dot" style="background:${ty.c}">${ty.ic}</div>
+ <div class="m"><b>${esc(t.party||ty.l)}</b><span>${esc(sub)}</span>${t.note?`<span>📝 ${esc(t.note)}</span>`:''}</div>
+ <div class="amt" style="color:${ty.sg>0?'var(--in)':'var(--out)'}">${ty.sg>0?'+':'−'}${inr(t.amt)}</div></div>
+ <div class="acts"><button onclick="editTx('${t.id}')">✏️ Edit</button><button class="d" onclick="delTx('${t.id}')">🗑️ Delete</button></div></div>`}
+
+function header(title,back){return`<div class="top">${back?`<button class="back" onclick="${back}">‹</button>`:''}<h1>${esc(title)}</h1></div>`}
+
+function lenaDena(){const ps=parties();return[ps.filter(p=>p.net>0).reduce((s,p)=>s+p.net,0),ps.filter(p=>p.net<0).reduce((s,p)=>s-p.net,0)]}
+
+function vHome(){const[lena,dena]=lenaDena();const rec=sorted(D.txns).slice(0,10);
+ return header('Money Entry')+`<div class="wrap">
+ <div class="card hero"><div class="row">
+ <div class="mini" onclick="goUdhar('lena')"><span class="lbl">Lena Hai (logo se)</span><b>${inr(lena)}</b></div>
+ <div class="mini" onclick="goUdhar('dena')"><span class="lbl">Dena Hai (logo ko)</span><b>${inr(dena)}</b></div></div></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">${GORDER.map(g=>gBtn(g)).join('')}</div>
+ <div class="sec"><h3>Recent Entries</h3><a onclick="setTab('list')">Sab dekho ›</a></div>
+ <div class="card" style="padding:4px 12px">${rec.length?rec.map(t=>txRow(t,1)).join(''):'<div class="empty">Abhi koi entry nahi.<br>Upar se button dabao aur pehli entry karo 👆</div>'}</div></div>`}
+
+function filtered(){const f=S.f,r=range(f.per,f.from,f.to),q=f.q.trim().toLowerCase();
+ return sorted(D.txns.filter(t=>inRange(t,r)&&(f.type==='all'||gOf(t.t)===f.type)&&(!q||[t.party,t.note,t.mode,T[t.t].l,String(t.amt),dmy(t.date)].join(' ').toLowerCase().includes(q))))}
+function listBody(){const list=filtered();let html='',cur='',grp=[];
+ const flush=()=>{if(!grp.length)return;html+=`<div class="dayh"><span>${dayLabel(cur)}</span><span>${grp.length} entry</span></div><div class="card" style="padding:2px 12px;margin-bottom:4px">${grp.map(t=>txRow(t)).join('')}</div>`;grp=[]};
+ list.forEach(t=>{if(t.date!==cur){flush();cur=t.date}grp.push(t)});flush();
+ const tt=totals(list);
+ return`<div class="row"><div class="card stat"><span class="lbl">Aaya (${list.length} entry)</span><b class="c-in">${inr(tt.in)}</b></div><div class="card stat"><span class="lbl">Gaya</span><b class="c-out">${inr(tt.out)}</b></div></div>
+ ${html||'<div class="empty">Koi entry nahi mili</div>'}`}
+function vList(){const f=S.f;
+ return header('Saari Entries')+`<div class="wrap">
+ <div class="search"><input id="q" placeholder="🔍 Naam, note, amount search..." value="${esc(f.q)}" oninput="S.f.q=this.value;$('lres').innerHTML=listBody()"></div>
+ <div class="chips">${PER.map(([k,l])=>`<button class="chip ${f.per===k?'on':''}" onclick="S.f.per='${k}';render()">${l}</button>`).join('')}</div>
+ ${f.per==='custom'?`<div class="row" style="margin-bottom:8px"><input type="date" value="${f.from}" onchange="S.f.from=this.value;render()"><input type="date" value="${f.to}" onchange="S.f.to=this.value;render()"></div>`:''}
+ <div class="chips"><button class="chip ${f.type==='all'?'on':''}" onclick="S.f.type='all';render()">Sab Type</button>${GORDER.map(k=>`<button class="chip ${f.type===k?'on':''}" onclick="S.f.type='${k}';render()">${G[k].l}</button>`).join('')}</div>
+ <div id="lres">${listBody()}</div></div>`}
+
+function vUdhar(){const all=parties();
+ let list=all.filter(p=>S.uf==='lena'?p.net>0.004:S.uf==='dena'?p.net<-0.004:true);
+ list.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net)||(a.last<b.last?1:-1));
+ const[lena,dena]=lenaDena();
+ return header('Lena / Dena')+`<div class="wrap">
+ <div class="row"><div class="card stat"><span class="lbl">Lena Hai</span><b class="c-in">${inr(lena)}</b></div><div class="card stat"><span class="lbl">Dena Hai</span><b class="c-out">${inr(dena)}</b></div></div>
+ <div class="seg" style="margin-bottom:10px">${[['all','Sab Log'],['lena','Lena Hai'],['dena','Dena Hai']].map(([k,l])=>`<button class="${S.uf===k?'on':''}" onclick="S.uf='${k}';render()">${l}</button>`).join('')}</div>
+ <div class="card" style="padding:2px 12px">${list.length?list.map(p=>{const st=p.net>0.004?['Lena hai','var(--in)']:p.net<-0.004?['Dena hai','var(--out)']:['Barabar','var(--mu)'];
+  return`<div class="tx" onclick="openParty('${jq(p.name)}')"><div class="r1"><div class="dot" style="background:${st[1]==='var(--mu)'?'#94a3b8':st[1]}">${esc(p.name[0].toUpperCase())}</div>
+  <div class="m"><b>${esc(p.name)}</b><span>Last: ${dmy(p.last)} · ${p.cnt} entry</span></div><div class="amt" style="color:${st[1]}">${inr(Math.abs(p.net))}<small>${st[0]}</small></div></div></div>`}).join(''):'<div class="empty">Koi lena-dena nahi 👍</div>'}</div></div>`}
+function goUdhar(f){S.uf=f;S.party=null;S.tab='udhar';render();scrollTo(0,0)}
+
+function vParty(){const name=S.party,k=pkey(name);
+ const tx=D.txns.filter(t=>pkey(t.party)===k).sort((a,b)=>skey(a)<skey(b)?-1:1);
+ let run=0;const rows=tx.map(t=>{if(T[t.t].u)run+=T[t.t].u*t.amt;return{t,run}}).reverse();
+ const net=run;const q=jq(name);
+ const st=net>0.004?`<b class="c-in" style="font-size:26px">${inr(net)}</b><div class="lbl">${esc(name)} se lena hai</div>`:net<-0.004?`<b class="c-out" style="font-size:26px">${inr(-net)}</b><div class="lbl">${esc(name)} ko dena hai</div>`:`<b style="font-size:22px">Hisab Barabar ✓</b>`;
+ return header(name,"S.party=null;render()")+`<div class="wrap">
+ <div class="card" style="text-align:center">${st}</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">${['ud','ul'].map(g=>gBtn(g,'min-height:60px',q)).join('')}</div>
+ <button class="btn sec2" style="margin-top:10px" onclick="shareParty('${q}')">📲 WhatsApp pe hisab bhejo</button>
+ <div class="sec"><h3>Poora Hisab</h3></div>
+ <div class="card" style="padding:2px 12px">${rows.map(({t,run})=>{const ty=T[t.t];return`<div class="tx"><div class="r1"><div class="dot" style="background:${ty.c}">${ty.ic}</div><div class="m"><b>${ty.l}</b><span>${dmy(t.date)} ${t12(tOf(t))} · ${t.mode}</span>${t.note?`<span>📝 ${esc(t.note)}</span>`:''}</div><div class="amt">${inr(t.amt)}${ty.u?`<small>${run>0.004?'lena ':run<-0.004?'dena ':''}${inr(Math.abs(run))}</small>`:''}</div></div>
+ <div class="acts"><button onclick="editTx('${t.id}')">✏️ Edit</button><button class="d" onclick="delTx('${t.id}')">🗑️ Delete</button></div></div>`}).join('')||'<div class="empty">Koi entry nahi</div>'}</div></div>`}
+function openParty(n){S.party=n;S.tab='udhar';render();scrollTo(0,0)}
+function shareParty(name){const k=pkey(name);const tx=D.txns.filter(t=>pkey(t.party)===k&&T[t.t].u).sort((a,b)=>skey(a)<skey(b)?-1:1);
+ let run=0;const lines=tx.map(t=>{run+=T[t.t].u*t.amt;return`${dmy(t.date)}  ${T[t.t].l}  ${inr(t.amt)}${t.note?' ('+t.note+')':''}`});
+ const txt=`*Hisab: ${name}*\n\n${lines.join('\n')}\n\n*${run>0.004?'Aapse lena baaki':run<-0.004?'Aapko dena baaki':'Hisab barabar'}: ${inr(Math.abs(run))}*`;
+ location.href='https://wa.me/?text='+encodeURIComponent(txt)}
+
+function lastBk(){try{const x=localStorage.getItem(KEY+'_lastbk');if(!x)return'Abhi tak nahi liya';const d=new Date(x);return dmy(iso(d))+' '+t12(pad(d.getHours())+':'+pad(d.getMinutes()))}catch(e){return'-'}}
+function vMore(){return header('Backup')+`<div class="wrap">
+ <div class="card"><div class="note" style="margin-bottom:10px">Saara data sirf isi phone me save hai. Hafte me ek baar backup le kar WhatsApp/Drive pe rakh lo.<br>Total entries: <b>${D.txns.length}</b><br>Last backup: <b>${lastBk()}</b></div>
+ <button class="btn" onclick="backup()">⬇️ Backup Download / Share</button>
+ <button class="btn sec2" onclick="askPass(()=>$('fileIn').click())">⬆️ Backup se Restore</button></div>
+ <div class="card"><div class="note">iPhone pe app jaisa: Safari → <b>Share</b> (⬆️) → <b>Add to Home Screen</b>.</div></div></div>`}
+
+/* ---------- tabs ---------- */
+const TABS=[['home','🏠','Home'],['list','📒','Entries'],['plus'],['udhar','🤝','Lena/Dena'],['more','💾','Backup']];
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,i,l])=>k==='plus'?`<button class="plus" onclick="openPicker()"><span>+</span></button>`:`<button class="${S.tab===k?'on':''}" onclick="setTab('${k}')"><i>${i}</i>${l}</button>`).join('')}
+function setTab(t){S.party=null;S.tab=t;render();scrollTo(0,0)}
+function render(){const v={home:vHome,list:vList,udhar:()=>S.party?vParty():vUdhar(),more:vMore}[S.tab];$('app').innerHTML=v();renderTabs()}
+
+/* ---------- sheet & forms ---------- */
+function openSheet(h){$('sheet').innerHTML='<div class="grab"></div>'+h;$('ov').classList.add('show');$('sheet').scrollTop=0;document.body.style.overflow='hidden'}
+function closeSheet(){$('ov').classList.remove('show');document.body.style.overflow=''}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+
+function openPicker(){openSheet(`<h2>Kya likhna hai?</h2><div class="grid" style="grid-template-columns:1fr 1fr">${GORDER.map(g=>gBtn(g,'min-height:84px')).join('')}</div>`)}
+
+let F=null;
+function openForm(type,id,party){const t=id?D.txns.find(x=>x.id===id):null;
+ F=t?Object.assign({},t,{time:tOf(t)}):{t:type,amt:'',date:today(),time:nowTime(),mode:'Cash',party:party||'',note:''};
+ drawForm()}
+function drawForm(){const ty=T[F.t];const names=partyNames();
+ let sug=names;if(F.t==='wm')sug=parties().filter(p=>p.net>0.004).map(p=>p.name);else if(F.t==='wd')sug=parties().filter(p=>p.net<-0.004).map(p=>p.name);
+ sug=sug.slice(0,12);
+ openSheet(`<h2>${F.id?'Entry Edit Karo':ty.l}</h2>
+ <div class="tgrid" style="grid-template-columns:1fr 1fr">${GORDER.map(g=>`<button class="tbtn" style="${gOf(F.t)===g?`background:${G[g].c};color:#fff`:`color:${G[g].c};border-color:#e5e7eb`}" onclick="F.t='${g}';drawForm()">${G[g].l}</button>`).join('')}</div>
+ ${G[gOf(F.t)].ts.length>1?`<div class="f"><div class="seg">${G[gOf(F.t)].ts.map(k=>`<button style="${F.t===k?`background:${T[k].c};color:#fff`:''}" onclick="F.t='${k}';drawForm()">${T[k].l}</button>`).join('')}</div></div>`:''}
+ <div class="f"><label>Kitne Rupee?</label><input id="fa" class="amtin" type="text" inputmode="decimal" placeholder="₹ 0" value="${F.amt}" oninput="this.value=this.value.replace(/[^0-9.]/g,'');F.amt=this.value;$('fw').textContent=words(this.value)"><div class="words" id="fw">${words(F.amt)}</div></div>
+ <div class="f"><label>${ty.pq}${ty.req?'':' (optional)'}</label><input id="fp" list="pl" placeholder="Naam likho" value="${esc(F.party)}" oninput="F.party=this.value;partyHint()" autocomplete="off"><datalist id="pl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <div class="words" id="ph"></div>${sug.length?`<div class="sug">${sug.map(n=>`<button data-n="${esc(n)}" onclick="F.party=this.dataset.n;$('fp').value=F.party;partyHint()">${esc(n)}</button>`).join('')}</div>`:''}</div>
+ <div class="row"><div class="f"><label>Tarikh</label><input type="date" value="${F.date}" onchange="F.date=this.value||today()"></div>
+ <div class="f"><label>Time</label><input type="time" value="${F.time}" onchange="F.time=this.value"></div></div>
+ <div class="f"><label>Kaise?</label><div class="seg">${MODES.map(m=>`<button class="${F.mode===m?'on':''}" onclick="F.mode='${m}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${m}</button>`).join('')}</div></div>
+ <div class="f"><label>Note (optional)</label><input placeholder="Kis kaam ka, bill no..." value="${esc(F.note)}" oninput="F.note=this.value"></div>
+ <button class="btn" style="background:${ty.c}" onclick="saveF()">✓ Save Karo</button>
+ <button class="btn sec2" onclick="closeSheet()">Cancel</button>`);
+ partyHint();if(!F.id)setTimeout(()=>{const a=$('fa');a&&a.focus()},250)}
+function partyHint(){const el=$('ph');if(!el)return;const p=parties().find(x=>pkey(x.name)===pkey(F.party));
+ el.textContent=p&&Math.abs(p.net)>0.004?(p.net>0?`Abhi ${p.name} se ${inr(p.net)} lena hai`:`Abhi ${p.name} ko ${inr(-p.net)} dena hai`):''}
+function saveF(){const amt=Math.round(parseFloat(F.amt)*100)/100;
+ if(!(amt>0)){toast('Amount likho');$('fa').focus();return}
+ const party=(F.party||'').trim();if(T[F.t].req&&!party){toast('Naam likhna zaroori hai');$('fp').focus();return}
+ const ex=D.txns.find(x=>x.id!==F.id&&pkey(x.party)===pkey(party));const pname=ex?ex.party.trim():party;
+ const rec={id:F.id||uid(),t:F.t,amt,date:F.date||today(),time:F.time||nowTime(),mode:F.mode,party:pname,note:(F.note||'').trim(),ts:F.ts||Date.now()};
+ const i=D.txns.findIndex(x=>x.id===rec.id);if(i>=0)D.txns[i]=rec;else D.txns.push(rec);
+ save();closeSheet();render();toast(`✓ ${T[rec.t].l} ${inr(amt)} save hua`)}
+
+/* ---------- password ---------- */
+function askPass(cb,title){openSheet(`<h2>🔒 ${title||'Password daalo'}</h2>
+ <div class="f"><input id="pw" class="pass" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····"></div>
+ <div class="words" id="pwe" style="color:var(--out);text-align:center"></div>
+ <button class="btn" id="pwok">Aage badho</button><button class="btn sec2" onclick="closeSheet()">Cancel</button>`);
+ const i=$('pw'),go=()=>{if(i.value===PASS){closeSheet();cb()}else{$('pwe').textContent='Galat password';i.value='';i.focus()}};
+ $('pwok').onclick=go;i.addEventListener('input',()=>{if(i.value.length===4)go()});setTimeout(()=>i.focus(),250)}
+function editTx(id){askPass(()=>openForm(null,id),'Edit ke liye password')}
+function delTx(id){const t=D.txns.find(x=>x.id===id);if(!t)return;
+ askPass(()=>{openSheet(`<h2>Ye entry delete karni hai?</h2><div class="card">${txRow(t,1).replace(/<div class="acts">[\s\S]*?<\/div><\/div>$/,'</div>')}</div>
+ <button class="btn" style="background:var(--out)" onclick="D.txns=D.txns.filter(x=>x.id!=='${id}');save();closeSheet();render();toast('Delete ho gayi')">🗑️ Haan, Delete Karo</button>
+ <button class="btn sec2" onclick="closeSheet()">Nahi</button>`)},'Delete ke liye password')}
+
+/* ---------- backup ---------- */
+function backup(){const d=new Date();const tm=t12(nowTime()).replace(':','-');
+ const name=`Money Entry Backup ${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()} ${tm}.json`;
+ const data={app:'Money Entry',saved:d.toISOString(),count:D.txns.length,v:2,txns:D.txns};
+ try{localStorage.setItem(KEY+'_lastbk',d.toISOString())}catch(e){}
+ const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const file=new File([blob],name,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.txns))throw 0;
+  if(!confirm(`Backup${x.saved?' ('+dmy(iso(new Date(x.saved)))+')':''} me ${x.txns.length} entries hain. Abhi ka data hata kar ye restore karein?`))return;
+  D={v:2,txns:x.txns};save();render();toast('✓ Restore ho gaya')}catch(err){alert('Ye sahi backup file nahi hai')}};r.readAsText(f);e.target.value=''});
+
+/* ---------- icon ---------- */
+(function(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,'#14b8a6');g.addColorStop(1,'#0f766e');x.fillStyle=g;x.fillRect(0,0,180,180);
+ x.fillStyle='#fff';x.font='bold 112px -apple-system,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('₹',90,96);
+ $('ati').href=c.toDataURL('image/png')}catch(e){}})();
+
+render();
+</script>
+</body>
+</html>
