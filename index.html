@@ -430,6 +430,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
     <label for="import-file" class="btn sec" style="text-align:center;display:block">⬆️ Backup se wapas lao</label>
     <input type="file" id="import-file" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" onchange="importData(this)">
     <div class="hint">Backup nikaal ke iCloud/Files/Downloads me rakh lo. Wapas laane ke liye wahi file chuno.</div>
+    <button class="btn sec drv-lbl" style="margin-top:8px" onclick="DriveBK.open()">☁️ Drive Auto Backup</button>
     <div class="sec-h" style="margin:12px 0 4px">Anya</div>
     <button class="btn sec" onclick="changePw()">🔒 Edit / Delete Password set / badlo</button>
     <button class="btn sec" onclick="closeM('m-backup');openNames()">🙈 Purane naam chhupao (Party / Item / Kharcha)</button>
@@ -1401,7 +1402,7 @@ function applyRestore(text){
 }
 /* EXPORT — user khud tap kare aisa download link (sandbox me bhi chalta hai) */
 function exportData(){
-  const fname='stock-hisab-backup-'+today()+'.json';
+  const _d=new Date(),_p=n=>String(n).padStart(2,'0'),_h=_d.getHours();const fname='Stock Hisab Backup '+_p(_d.getDate())+'-'+_p(_d.getMonth()+1)+'-'+_d.getFullYear()+' '+(_h%12||12)+'-'+_p(_d.getMinutes())+' '+(_h>=12?'PM':'AM')+'.json';
   const json=backupText();
   /* installed iOS app me native share sabse achha */
   try{const file=new File([json],fname,{type:'application/json'});
@@ -1446,6 +1447,77 @@ netStatus();load();autoBackupCheck();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 /* Home-screen app se khula hai ya Safari se */
 window.__standalone=!!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+
+/* ===== Google Drive Auto Backup + Auto Update (drop-in) ===== */
+const DRV_VER='2026.12.04-1';
+const DriveBK=(function(){
+  const APP='Stock Hisab', DK='sh-drive';
+  const getData=()=>(JSON.parse(backupText()));
+  const watch=k=>(k===KEY);
+  let DV={};try{DV=JSON.parse(localStorage.getItem(DK))||{}}catch(e){}
+  const dvSave=()=>{try{_set.call(localStorage,DK,JSON.stringify(DV))}catch(e){}};
+  let timer=null,busy=false;
+  const p2=n=>String(n).padStart(2,'0');
+  const fmt=x=>{if(!x)return'';const d=new Date(x),t=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;
+    const tm=h+':'+p2(d.getMinutes())+' '+ap;return d.toDateString()===t.toDateString()?'Aaj '+tm:p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+tm};
+  const status=()=>busy?'⏳ Bhej raha hai...':DV.err?'⚠️ '+DV.err+(DV.last?' (last ✓ '+fmt(DV.last)+')':''):DV.dirty?'⏳ Baaki hai — internet aate hi jayega':DV.last?'✓ '+fmt(DV.last):'Abhi tak nahi';
+  const payload=()=>JSON.stringify({key:DV.key,app:APP,data:getData()});
+  const toastMsg=m=>{const t=document.getElementById('drv-toast');if(!t)return;t.textContent=m;t.style.opacity=1;clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity=0,2200)};
+  /* har save pe dirty mark */
+  const _set=Storage.prototype.setItem,_rm=Storage.prototype.removeItem;
+  Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&k!==DK&&watch(k))dirty()};
+  Storage.prototype.removeItem=function(k){_rm.call(this,k);if(this===localStorage&&k!==DK&&watch(k))dirty()};
+  function dirty(){if(!DV.url)return;DV.dirty=true;dvSave();clearTimeout(timer);timer=setTimeout(sync,1500)}
+  function sync(manual){if(!DV.url||busy)return;
+    if(!navigator.onLine){DV.dirty=true;dvSave();if(manual)toastMsg('Internet nahi hai — baad me jayega');refresh();return}
+    busy=true;DV.dirty=false;refresh();
+    fetch(DV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload(),redirect:'follow'})
+    .then(r=>r.json()).then(j=>{busy=false;
+      if(j&&j.ok){DV.last=j.at||new Date().toISOString();DV.err='';if(manual)toastMsg('✓ Drive pe backup ho gaya')}
+      else{DV.dirty=true;DV.err=(j&&j.err)||'Drive ne mana kiya';if(manual)toastMsg('⚠️ '+DV.err)}dvSave();refresh()})
+    .catch(()=>{busy=false;DV.dirty=true;DV.err='Drive tak nahi pahuncha';dvSave();refresh();if(manual)toastMsg('⚠️ Drive tak nahi pahuncha')})}
+  function connect(){const u=(document.getElementById('drv-url').value||'').trim();
+    if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)){toastMsg('Sahi Web app URL daalo');return}
+    if(!DV.key){const a=new Uint8Array(16);crypto.getRandomValues(a);DV.key=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
+    DV.url=u;DV.err='';dvSave();refresh();sync(1)}
+  function off(){if(!confirm('Drive auto backup band karna hai?'))return;DV={key:DV.key};dvSave();refresh();toastMsg('Drive backup band')}
+  function flush(){if(!DV.url||!DV.dirty||!navigator.sendBeacon)return;try{navigator.sendBeacon(DV.url,new Blob([payload()],{type:'text/plain;charset=utf-8'}))}catch(e){}}
+  function body(){return DV.url
+    ?`<div class="drv-n">Har save ke 1–2 second baad backup apne aap Google Drive ke <b>"${APP} Backup"</b> folder me chala jata hai.</div>
+      <div class="drv-n" style="margin:8px 0 12px">Status: <b id="drv-st">${status()}</b></div>
+      <button class="drv-b" onclick="DriveBK.sync(1)">🔄 Abhi Drive pe backup karo</button>
+      <button class="drv-b drv-r" onclick="DriveBK.off()">Drive backup band karo</button>`
+    :`<div class="drv-n">Money Entry wala hi <b>Web app URL</b> yahan paste karo. Backup alag <b>"${APP} Backup"</b> folder me jayega.</div>
+      <input id="drv-url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="drv-b" onclick="DriveBK.connect()">🔗 Connect karo</button>`}
+  function refresh(){const m=document.getElementById('drv-body');if(m&&!(document.getElementById('drv-url')&&!DV.url))m.innerHTML=body();
+    document.querySelectorAll('.drv-lbl').forEach(e=>{e.textContent=DV.url?'☁️ Drive: '+status():'☁️ Drive Auto Backup'})}
+  function open(){let o=document.getElementById('drv-ov');
+    if(!o){o=document.createElement('div');o.id='drv-ov';o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o)}
+    o.innerHTML=`<div class="drv-box"><div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:17px">☁️ Google Drive Auto Backup</b><button class="drv-x" onclick="DriveBK.close()">✕</button></div>
+      <div id="drv-body">${body()}</div><div class="drv-n" style="margin-top:12px;opacity:.75">App version: ${DRV_VER} · <a onclick="DriveBK.update(1)" style="color:#0f766e;font-weight:700;cursor:pointer">Update check karo</a></div></div>`;
+    o.style.display='flex'}
+  function close(){const o=document.getElementById('drv-ov');if(o)o.style.display='none'}
+  /* auto update */
+  let upBusy=0;
+  function update(manual){if(upBusy||location.protocol==='file:')return;upBusy=1;
+    fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(tx=>{upBusy=0;const m=tx.match(/DRV_VER='([^']+)'/);if(!m)return;
+      if(m[1]!==DRV_VER){toastMsg('⬆️ Naya update aa raha hai...');setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(m[1])),700)}
+      else if(manual)toastMsg('✓ Latest version hai')}).catch(()=>{upBusy=0;if(manual)toastMsg('Internet nahi hai')})}
+  const css=document.createElement('style');css.textContent=`#drv-ov{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:99999;display:none;align-items:flex-end;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+   .drv-box{background:#fff;color:#0f172a;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+   .drv-n{font-size:13px;color:#475569;line-height:1.5}.drv-n b{color:#0f172a}
+   #drv-url{width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0}
+   .drv-b{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:700;font-size:15px;margin-top:8px;cursor:pointer}
+   .drv-r{background:#fff;color:#dc2626;border:1px solid #fecaca}.drv-x{border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer}
+   #drv-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:20px;font:14px -apple-system,sans-serif;z-index:100000;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}`;
+  document.head.appendChild(css);
+  const tst=document.createElement('div');tst.id='drv-toast';document.body.appendChild(tst);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else{if(DV.dirty)sync();update()}});
+  window.addEventListener('pagehide',flush);window.addEventListener('online',()=>{if(DV.dirty)sync()});
+  setTimeout(()=>{refresh();update();if(DV.url&&DV.dirty)sync()},1500);
+  return {open,close,sync,connect,off,update,refresh};
+})();
 </script>
 </body>
 </html>

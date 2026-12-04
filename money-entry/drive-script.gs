@@ -1,14 +1,19 @@
 /**
- * Money Entry — Google Drive Auto Backup
- * Ye script aapke Google Drive me "Money Entry Backup" folder banata hai aur
- * app se aaya data wahan save karta hai.
- *  - "Money Entry Backup (latest).json"  -> hamesha sabse naya backup
- *  - "Money Entry Backup DD-MM-YYYY.json" -> har din ki ek copy (last 60 din rakhe jate hain)
- * Sirf aapka app hi likh sakta hai: pehli baar connect hote hi app ka secret code yahan lock ho jata hai.
- * Naya phone / code reset karna ho to editor me upar se "resetKey" function chuno aur Run dabao.
+ * Google Drive Auto Backup — Money Entry, Stock Hisab, Sandstone Bill
+ * Har app ka backup apne alag folder me jata hai:
+ *   Money Entry    -> "Money Entry Backup"
+ *   Stock Hisab    -> "Stock hisab backup"
+ *   Sandstone Bill -> "Sandstone Bill Backup"
+ * Har folder me: "<App> Backup (latest).json" (hamesha naya) + har din ki ek copy (last 60 din).
+ * Har app pehli baar connect hote hi apna secret code yahan lock kar deta hai — koi aur nahi likh sakta.
+ * Naya phone ho to upar function list se "resetKey" chuno aur Run dabao (saare apps ka lock hat jayega).
  */
 
-const FOLDER_NAME = 'Money Entry Backup';
+const APPS = {
+  'Money Entry': 'Money Entry Backup',
+  'Stock Hisab': 'Stock hisab backup',
+  'Sandstone Bill': 'Sandstone Bill Backup'
+};
 const KEEP_DAYS = 60;
 
 function doPost(e) {
@@ -16,21 +21,26 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const body = JSON.parse(e.postData.contents);
+    const app = body.app || 'Money Entry';
+    const folderName = APPS[app];
+    if (!folderName) return out({ ok: false, err: 'Ye app script me nahi hai' });
     const props = PropertiesService.getScriptProperties();
-    const saved = props.getProperty('KEY');
+    const prop = app === 'Money Entry' ? 'KEY' : 'KEY_' + app;
+    const saved = props.getProperty(prop);
     if (!body.key || String(body.key).length < 16) return out({ ok: false, err: 'Secret code galat hai' });
-    if (!saved) props.setProperty('KEY', body.key);
-    else if (saved !== body.key) return out({ ok: false, err: 'Ye link kisi aur app/phone se juda hai. Script me resetKey chalao.' });
+    if (!saved) props.setProperty(prop, body.key);
+    else if (saved !== body.key) return out({ ok: false, err: 'Ye link kisi aur phone se juda hai. Script me resetKey chalao.' });
 
-    const data = body.data || {};
-    if (!Array.isArray(data.txns)) return out({ ok: false, err: 'Data galat hai' });
+    const data = body.data;
+    if (!data || typeof data !== 'object') return out({ ok: false, err: 'Data galat hai' });
+    if (app === 'Money Entry' && !Array.isArray(data.txns)) return out({ ok: false, err: 'Data galat hai' });
     const json = JSON.stringify(data);
-    const folder = getFolder_();
-    writeFile_(folder, 'Money Entry Backup (latest).json', json);
+    const folder = getFolder_(folderName);
+    writeFile_(folder, app + ' Backup (latest).json', json);
     const day = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy');
-    writeFile_(folder, 'Money Entry Backup ' + day + '.json', json);
-    cleanup_(folder);
-    return out({ ok: true, at: new Date().toISOString(), count: data.txns.length });
+    writeFile_(folder, app + ' Backup ' + day + '.json', json);
+    cleanup_(folder, app);
+    return out({ ok: true, at: new Date().toISOString() });
   } catch (err) {
     return out({ ok: false, err: String(err) });
   } finally {
@@ -39,17 +49,19 @@ function doPost(e) {
 }
 
 function doGet() {
-  return out({ ok: true, app: 'Money Entry Drive Backup' });
+  return out({ ok: true, app: 'Drive Backup', apps: Object.keys(APPS) });
 }
 
 function resetKey() {
-  PropertiesService.getScriptProperties().deleteProperty('KEY');
-  Logger.log('Secret code reset ho gaya. Ab app se dobara Connect karo.');
+  const props = PropertiesService.getScriptProperties();
+  props.deleteProperty('KEY');
+  Object.keys(APPS).forEach(function (a) { props.deleteProperty('KEY_' + a); });
+  Logger.log('Saare apps ka secret code reset ho gaya. Ab apps se dobara Connect karo.');
 }
 
-function getFolder_() {
-  const it = DriveApp.getFoldersByName(FOLDER_NAME);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+function getFolder_(name) {
+  const it = DriveApp.getFoldersByName(name);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(name);
 }
 
 function writeFile_(folder, name, content) {
@@ -58,12 +70,14 @@ function writeFile_(folder, name, content) {
   else folder.createFile(name, content, MimeType.PLAIN_TEXT);
 }
 
-function cleanup_(folder) {
+function cleanup_(folder, app) {
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
+  const prefix = app + ' Backup ';
   const it = folder.getFiles();
   while (it.hasNext()) {
     const f = it.next();
-    if (/^Money Entry Backup \d{2}-\d{2}-\d{4}\.json$/.test(f.getName()) && f.getDateCreated().getTime() < cutoff) f.setTrashed(true);
+    const n = f.getName();
+    if (n.indexOf(prefix) === 0 && /\d{2}-\d{2}-\d{4}\.json$/.test(n) && f.getDateCreated().getTime() < cutoff) f.setTrashed(true);
   }
 }
 
